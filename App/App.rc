@@ -1,0 +1,4 @@
+#pragma code_page(65001)
+
+// exeとウィンドウのアイコン。Windowモジュールがこの名前で読む。
+ENGINE_ICON ICON "Data\\EngineResources\\Images\\engine_icon.ico"

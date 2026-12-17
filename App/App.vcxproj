@@ -101,6 +101,12 @@ xcopy /E /I /Y "$(ProjectDir)Data" "$(TargetDir)Data\Game"</Command>
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="App.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Data\EngineResources\Images\engine_icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="Data\EngineResources\Shaders\Fullscreen.VS.hlsl" />
     <None Include="Data\EngineResources\Shaders\Effect.PS.hlsl" />
     <None Include="Data\EngineResources\Shaders\Effect.VS.hlsl" />

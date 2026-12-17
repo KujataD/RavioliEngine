@@ -8,6 +8,12 @@
     <ClInclude Include="DemoScene.h" />
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="App.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Data\EngineResources\Images\engine_icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="Data\EngineResources\Shaders\Fullscreen.VS.hlsl" />
     <None Include="Data\EngineResources\Shaders\Line.PS.hlsl" />
     <None Include="Data\EngineResources\Shaders\Line.VS.hlsl" />

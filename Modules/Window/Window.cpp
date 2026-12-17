@@ -9,6 +9,9 @@ namespace Ravioli {
 // ウィンドウの種類をOSに登録するときの名前。
 static const wchar_t* const kWindowClassName = L"RavioliWindow";
 
+// exeに埋め込んだアイコンの名前。App.rcとそろえる。
+static const wchar_t* const kIconName = L"ENGINE_ICON";
+
 /// <summary>
 /// OSがウィンドウにメッセージを届けるたびに呼ばれる。
 /// </summary>
@@ -58,6 +61,7 @@ void Window::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	windowClass.hInstance = instance;
 	windowClass.lpszClassName = kWindowClassName;
 	windowClass.hCursor = LoadCursor(nullptr, IDC_ARROW);
+	windowClass.hIcon = LoadIcon(instance, kIconName);
 	const ATOM registeredClass = RegisterClass(&windowClass);
 	RAVIOLI_ASSERT(registeredClass != 0);
 

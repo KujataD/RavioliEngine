@@ -7,7 +7,7 @@
 #include "Core/Geometry/Intersection.h"
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 enum class ColliderShapeType {
 	Sphere,
@@ -165,4 +165,4 @@ private:
 	int direction_ = 1; // 既定はY軸(Unity準拠)
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

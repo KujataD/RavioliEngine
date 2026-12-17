@@ -6,7 +6,7 @@
 #include <cmath>
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // デバッグカメラの操作に使うアクションの名前。
 static const char* const kMoveAction = "DebugCameraMove";
@@ -122,4 +122,4 @@ void DebugCamera::Detach() {
 	printf("デバッグカメラを解除しました。\n");
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

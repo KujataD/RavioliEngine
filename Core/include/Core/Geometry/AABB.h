@@ -3,7 +3,7 @@
 
 #include <utility>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 struct AABB {
 	Vector3 min;
@@ -43,4 +43,4 @@ struct OBB {
 	}
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

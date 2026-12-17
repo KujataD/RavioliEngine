@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "Asset/Asset.h"
 #include "Audio/Audio.h"
@@ -41,25 +41,25 @@ private:
 	/// <summary>
 	/// Assetなどの起動が終わった後に呼ばれ、シーンを組む。
 	/// </summary>
-	void BuildScene(KujataEngine::ServiceRegistry& services);
+	void BuildScene(Ravioli::ServiceRegistry& services);
 
-	KujataEngine::ModuleHub hub_;
+	Ravioli::ModuleHub hub_;
 
-	// モジュールは、ここに並べた順に作ってModuleHubへ入れる。起動の順は依存から決まる。
-	KujataEngine::Time time_;
-	KujataEngine::Window window_;
-	KujataEngine::Input input_;
-	KujataEngine::Gpu gpu_;
-	KujataEngine::Asset asset_;
-	KujataEngine::Audio audio_;
-	KujataEngine::Renderer renderer_;
-	KujataEngine::LineRendering lineRendering_;
-	KujataEngine::ParticleRendering particleRendering_;
-	KujataEngine::Effects effects_;
-	KujataEngine::ImGuiModule imguiModule_;
-	KujataEngine::SceneRunner sceneRunner_;
-	KujataEngine::Physics physics_;
-	KujataEngine::Console console_;
+	// モジュール群
+	Ravioli::Time time_;
+	Ravioli::Window window_;
+	Ravioli::Input input_;
+	Ravioli::Gpu gpu_;
+	Ravioli::Asset asset_;
+	Ravioli::Audio audio_;
+	Ravioli::Renderer renderer_;
+	Ravioli::LineRendering lineRendering_;
+	Ravioli::ParticleRendering particleRendering_;
+	Ravioli::Effects effects_;
+	Ravioli::ImGuiModule imguiModule_;
+	Ravioli::SceneRunner sceneRunner_;
+	Ravioli::Physics physics_;
+	Ravioli::Console console_;
 
 	std::unique_ptr<DemoScene> demoScene_;
 };

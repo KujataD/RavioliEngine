@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// assimpの右手座標系で列ベクトルに掛ける行列を、このエンジンの左手座標系で行ベクトルに掛ける行列に直す。
@@ -364,4 +364,4 @@ bool AssimpMeshLoader::Load(const std::filesystem::path& filePath, LoadedModelFi
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

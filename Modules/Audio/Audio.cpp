@@ -5,7 +5,7 @@
 
 #pragma comment(lib, "xaudio2.lib")
 
-namespace KujataEngine {
+namespace Ravioli {
 
 std::vector<std::string> Audio::GetProvidedServices() {
 	return { kAudioServiceName };
@@ -173,4 +173,4 @@ void Audio::CollectFinishedVoices() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

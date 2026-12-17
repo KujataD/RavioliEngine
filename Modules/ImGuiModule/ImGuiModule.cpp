@@ -13,7 +13,7 @@
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 #endif // USE_IMGUI
 
-namespace KujataEngine {
+namespace Ravioli {
 
 #ifdef USE_IMGUI
 
@@ -54,10 +54,10 @@ std::vector<std::string> ImGuiModule::GetRequiredServices() {
 void ImGuiModule::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 #ifdef USE_IMGUI
 	gpu_ = static_cast<IGpu*>(services.Get(kGpuServiceName));
-	KUJATA_ASSERT(gpu_ != nullptr);
+	RAVIOLI_ASSERT(gpu_ != nullptr);
 
 	IWindow* window = static_cast<IWindow*>(services.Get(kWindowServiceName));
-	KUJATA_ASSERT(window != nullptr);
+	RAVIOLI_ASSERT(window != nullptr);
 
 	CreateDescriptorHeap();
 
@@ -85,7 +85,7 @@ void ImGuiModule::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	initInfo.SrvDescriptorAllocFn = AllocateImGuiDescriptor;
 	initInfo.SrvDescriptorFreeFn = FreeImGuiDescriptor;
 	const bool isRendererReady = ImGui_ImplDX12_Init(&initInfo);
-	KUJATA_ASSERT(isRendererReady);
+	RAVIOLI_ASSERT(isRendererReady);
 
 	// マウスやキーのメッセージを、窓より先にimguiへ渡す。
 	window->AddMessageHandler([](void* windowHandle, uint32_t message, uint64_t wparam, int64_t lparam) {
@@ -122,7 +122,7 @@ UINT ImGuiModule::AllocateDescriptor() {
 		return index;
 	}
 
-	KUJATA_ASSERT(allocatedCount_ < descriptorHeap_->GetDesc().NumDescriptors);
+	RAVIOLI_ASSERT(allocatedCount_ < descriptorHeap_->GetDesc().NumDescriptors);
 	const UINT index = allocatedCount_;
 	allocatedCount_++;
 	return index;
@@ -156,7 +156,7 @@ void ImGuiModule::CreateDescriptorHeap() {
 	description.NumDescriptors = kDescriptorHeapCapacity;
 	description.Flags = D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
 	const HRESULT result = device->CreateDescriptorHeap(&description, IID_PPV_ARGS(&descriptorHeap_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	descriptorSize_ = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 }
@@ -183,4 +183,4 @@ void ImGuiModule::Draw() {
 
 #endif // USE_IMGUI
 
-} // namespace KujataEngine
+} // namespace Ravioli

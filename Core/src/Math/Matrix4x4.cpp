@@ -1,6 +1,6 @@
 #include "Core/Math/Matrix4x4.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 Matrix4x4 Matrix4x4::operator+(const Matrix4x4& other) const {
 	return {
 	    {
@@ -302,4 +302,4 @@ Matrix4x4 MakeViewportMatrix(float left, float top, float width, float height, f
     };
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

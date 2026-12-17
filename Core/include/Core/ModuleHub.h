@@ -7,7 +7,7 @@
 #include <functional>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// モジュールを集めて、起動とフレームの実行と終了を順番に進める。
@@ -38,4 +38,4 @@ private:
 	std::function<void(ServiceRegistry&)> setup_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

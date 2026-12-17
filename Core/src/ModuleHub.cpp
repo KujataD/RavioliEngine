@@ -5,7 +5,7 @@
 #include <cstdio>
 #include <set>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 必要なサービスがすべてそろっていればtrueを返す。
@@ -33,7 +33,7 @@ static void PrintMissingServices(const std::vector<IModule*>& waitingModules, co
 }
 
 void ModuleHub::Add(IModule* addedModule) {
-	KUJATA_ASSERT(addedModule != nullptr);
+	RAVIOLI_ASSERT(addedModule != nullptr);
 
 	modules_.push_back(addedModule);
 }
@@ -59,7 +59,7 @@ void ModuleHub::SortModulesByDependency() {
 
 		if (readyIndex < 0) {
 			PrintMissingServices(waitingModules, availableServices);
-			KUJATA_ASSERT(readyIndex >= 0);
+			RAVIOLI_ASSERT(readyIndex >= 0);
 
 			// アサートが消えるReleaseでも、配列の外を読まずに終了する。
 			ExitAfterAssertFailure();
@@ -104,4 +104,4 @@ void ModuleHub::Run() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

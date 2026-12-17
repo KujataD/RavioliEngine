@@ -1,6 +1,6 @@
 #pragma once
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // GameObject.hをincludeするとお互いを読み合ってしまうので、クラスの名前だけを伝える。
 class GameObject;
@@ -85,4 +85,4 @@ private:
 	bool hasStarted_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

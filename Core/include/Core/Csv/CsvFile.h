@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// CSVのファイルを、行ごとのセルの並びとしてrowsに読み込む。表計算ツールが付ける先頭のBOMと、"で囲んだセルを扱う。
@@ -12,4 +12,4 @@ namespace KujataEngine {
 /// </summary>
 bool LoadCsvFile(const std::filesystem::path& filePath, std::vector<std::vector<std::string>>* rows, std::string* errorMessage);
 
-} // namespace KujataEngine
+} // namespace Ravioli

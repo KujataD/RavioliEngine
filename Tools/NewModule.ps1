@@ -19,7 +19,7 @@ $solutionFolderType = '{2150E333-8FDC-42A3-9474-1A3956D46DE8}'
 
 $rootDir = Split-Path -Parent $PSScriptRoot
 $moduleDir = Join-Path $rootDir "Modules\$Name"
-$solutionPath = Join-Path $rootDir 'KujataEngine2.sln'
+$solutionPath = Join-Path $rootDir 'Ravioli.sln'
 $appProjectPath = Join-Path $rootDir 'App\App.vcxproj'
 
 function Stop-WithMessage([string]$message) {
@@ -132,7 +132,7 @@ Write-TextFile (Join-Path $moduleDir "$Name.h") @"
 
 #include "Core/IModule.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ${Name}の機能をAppに組み込むモジュール。
@@ -142,19 +142,19 @@ public:
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli
 
 "@
 
 Write-TextFile (Join-Path $moduleDir "$Name.cpp") @"
 #include "$Name.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void ${Name}::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli
 
 "@
 

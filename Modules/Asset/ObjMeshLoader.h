@@ -2,7 +2,7 @@
 
 #include "IMeshFileLoader.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// Wavefrontの.objと、それが指す.mtlの画像の名前を読むクラス。
@@ -12,4 +12,4 @@ public:
 	bool Load(const std::filesystem::path& filePath, LoadedModelFile* result) override;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

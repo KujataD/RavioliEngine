@@ -1,6 +1,6 @@
 ﻿#include "AssetPath.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 std::filesystem::path MakePathFromUtf8(const std::string& utf8Text) {
 	// そのまま渡すとWindowsの既定の文字コードとして読まれるので、UTF-8の型にしてから渡す。
@@ -13,4 +13,4 @@ std::string MakeUtf8FromPath(const std::filesystem::path& filePath) {
 	return std::string(utf8.begin(), utf8.end());
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

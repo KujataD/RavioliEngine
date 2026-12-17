@@ -4,7 +4,7 @@
 
 #include <filesystem>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// モデルのファイルから読み取った内容で、画像がなければtexturePathは空に、骨がなければskeletonは空になる。
@@ -28,4 +28,4 @@ public:
 	virtual bool Load(const std::filesystem::path& filePath, LoadedModelFile* result) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

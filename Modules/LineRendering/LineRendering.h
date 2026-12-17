@@ -9,7 +9,7 @@
 #include <memory>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 中身はLineRendering.cppだけが知っていればよいので、クラスの名前だけを伝える。
 class LinePass;
@@ -79,4 +79,4 @@ private:
 	bool hasWarnedTooManyThickLines_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

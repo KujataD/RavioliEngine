@@ -8,7 +8,7 @@
 #include "WavSoundLoader.h"
 #include "WicTextureLoader.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ファイルの読み込みの準備をして、AssetLibraryを他のモジュールへ渡すモジュール。
@@ -29,4 +29,4 @@ private:
 	bool hasInitializedCom_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

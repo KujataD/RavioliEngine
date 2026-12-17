@@ -6,7 +6,7 @@
 #include <dxgi1_6.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 画面に出す画像を持ち、描き先の切り替えと表示をするクラス。
@@ -69,4 +69,4 @@ private:
 	UINT height_ = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

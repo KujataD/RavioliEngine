@@ -3,7 +3,7 @@
 #include "Core/Math/Vector3.h"
 #include "SceneGraph/Component.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 押し出しと速度の反射で衝突に応える剛体で、これを持たないColliderは動かない壁になる。
@@ -57,4 +57,4 @@ private:
 	bool freezeRotationZ_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

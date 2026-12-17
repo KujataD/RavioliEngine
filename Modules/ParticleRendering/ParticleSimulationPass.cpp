@@ -12,7 +12,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ParticleSimulation.CS.hlslのSimulationConstantsと並びを合わせ、HLSLの16バイトの区切りに合うように詰め物を入れる。
 struct SimulationConstants {
@@ -164,7 +164,7 @@ void ParticleSimulationPass::CreatePipelineState(ID3D12Device* device, IDxcBlob*
 	description.CS = { computeShader->GetBufferPointer(), computeShader->GetBufferSize() };
 
 	const HRESULT result = device->CreateComputePipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

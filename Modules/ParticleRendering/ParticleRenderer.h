@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 付いているGameObjectの位置に、粒が集まって形になる粒子を描くコンポーネント。
@@ -78,4 +78,4 @@ private:
 	uint64_t instanceId_ = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

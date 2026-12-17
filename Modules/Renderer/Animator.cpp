@@ -3,7 +3,7 @@
 #include <cmath>
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 Animator::Animator(SkeletonHandle skeleton, SkinnedMeshRenderer* renderer) {
 	skeleton_ = skeleton;
@@ -125,4 +125,4 @@ void Animator::Play(const std::string& name, bool isLooping, float fadeSeconds) 
 	isFinished_ = false;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

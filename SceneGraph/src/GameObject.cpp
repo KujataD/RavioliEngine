@@ -2,10 +2,10 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void GameObject::AttachComponent(std::unique_ptr<Component> component) {
-	KUJATA_ASSERT(component != nullptr);
+	RAVIOLI_ASSERT(component != nullptr);
 
 	component->SetOwner(this);
 	components_.push_back(std::move(component));
@@ -55,4 +55,4 @@ void GameObject::UpdateWorldTransformSelfAndAncestors() {
 	transform_.UpdateWorldMatrix();
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

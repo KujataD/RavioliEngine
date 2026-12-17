@@ -14,7 +14,7 @@
 #include <filesystem>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 骨で動かす不透明な物を、頂点シェーダーで頂点を骨の行列で運んで描く工程。光の計算はOpaquePassと同じ。
@@ -75,4 +75,4 @@ private:
 	D3D12_GPU_DESCRIPTOR_HANDLE bonesGpuHandle_ = {};
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

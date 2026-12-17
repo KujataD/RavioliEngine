@@ -7,7 +7,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// GPUに置いた形1つ分の、集まる先のバッファとシェーダーが読む名札。
@@ -66,4 +66,4 @@ private:
 	mutable bool hasWarnedUnknownShape_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

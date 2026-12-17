@@ -8,7 +8,7 @@
 #include <filesystem>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kAssetLibraryServiceName = "AssetLibrary";
@@ -108,4 +108,4 @@ public:
 	virtual const SoundData& GetSoundData(SoundHandle handle) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

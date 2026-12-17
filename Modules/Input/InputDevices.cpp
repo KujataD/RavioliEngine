@@ -8,7 +8,7 @@
 // XInputGetStateの実体が入っている。
 #pragma comment(lib, "Xinput.lib")
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // キーの状態の上位のビットが立っていれば押している。
 static const BYTE kKeyDownBit = 0x80;
@@ -198,4 +198,4 @@ void InputDevices::ReadPad(DeviceSnapshot* snapshot) {
 	snapshot->padSticks[static_cast<int>(PadStick::Right)] = NormalizeStick(pad.sThumbRX, pad.sThumbRY, XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

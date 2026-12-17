@@ -3,7 +3,7 @@
 #include "Interface/IRenderQueue.h"
 #include "SpriteLayout.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 SpriteRenderer::SpriteRenderer(TextureHandle texture) {
 	texture_ = texture;
@@ -23,4 +23,4 @@ void SpriteRenderer::SubmitRender(IRenderQueue* renderQueue) {
 	renderQueue->SubmitSprite(sprite);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

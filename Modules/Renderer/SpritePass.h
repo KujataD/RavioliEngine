@@ -15,7 +15,7 @@
 #include <filesystem>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 画面に貼る2Dの画像を、描く順に並べてから、深度を見ずに後ろの色と混ぜて描く工程。
@@ -69,4 +69,4 @@ private:
 	IndexBuffer quadIndexBuffer_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

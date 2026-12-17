@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void ParticleInstances::Initialize(ID3D12Device* device, ShaderResourceHeap* shaderResourceHeap) {
 	device_ = device;
@@ -90,4 +90,4 @@ UINT ParticleInstances::AllocateHeapIndex() {
 	return heapIndex;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

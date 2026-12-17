@@ -4,7 +4,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 登録された工程を、段階と番号の順に並べて持ち、その順に実行する。
@@ -37,4 +37,4 @@ private:
 	ShaderResourceHeap* shaderResourceHeap_ = nullptr;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

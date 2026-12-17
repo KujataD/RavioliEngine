@@ -1,6 +1,6 @@
 #include "RenderQueue.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void RenderQueue::SetCamera(const CameraData& camera) {
 	camera_ = camera;
@@ -64,4 +64,4 @@ void RenderQueue::Clear() {
 	sprites_.clear();
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -48,7 +48,7 @@
     <Import Project="..\Common.props" />
   </ImportGroup>
   <PropertyGroup>
-    <TargetName>KujataEngine2</TargetName>
+    <TargetName>Ravioli</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -97,7 +97,7 @@ xcopy /E /I /Y "$(ProjectDir)Data" "$(TargetDir)Data\Game"</Command>
   <ItemGroup>
     <ClInclude Include="DemoScene.h" />
     <ClInclude Include="Application.h" />
-    <ClInclude Include="KujataEngine.h" />
+    <ClInclude Include="Ravioli.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>

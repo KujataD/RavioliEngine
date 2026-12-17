@@ -3,7 +3,7 @@
 #include <functional>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 class Scene;
 
@@ -31,4 +31,4 @@ public:
 	virtual void ChangeScene(const std::string& name) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

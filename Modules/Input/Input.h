@@ -5,7 +5,7 @@
 #include "InputDevices.h"
 #include "Interface/IWindow.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 毎フレームの最初に機器を読み、ゲームが読むアクションを更新するモジュール。
@@ -22,4 +22,4 @@ private:
 	InputActions actions_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

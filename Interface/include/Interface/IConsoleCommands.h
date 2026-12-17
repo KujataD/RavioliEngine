@@ -3,7 +3,7 @@
 #include <functional>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kConsoleCommandsServiceName = "ConsoleCommands";
@@ -24,4 +24,4 @@ public:
 	virtual void AddCommand(const std::string& name, std::function<void()> action) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

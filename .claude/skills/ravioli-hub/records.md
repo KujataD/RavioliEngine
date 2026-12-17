@@ -1,6 +1,6 @@
 # 設計ハブの記録
 
-slug `6be26c45-dcbd-40bc-a83f-22a2abeb26c5`。書き込みは admin 以上。
+slug `16e1e8c1-69f3-4d0d-99f3-afeb29e62c71`。書き込みは admin 以上。
 時刻は ISO（例 `2026-12-07T09:00:00Z`）。`by` は Claude が書いた物は `"Claude"`、ページから書いた物は `"ページ"`。
 
 ## コレクション
@@ -37,10 +37,10 @@ slug `6be26c45-dcbd-40bc-a83f-22a2abeb26c5`。書き込みは admin 以上。
 `title`・`area`（knowledge のみ）・`status`・`body`・`by`・`created`・`updated`。
 本文は短く、理由を1つ添える。古くなった物は消さず `廃止` にする。
 
-## 設計の関門との約束
+## 貼られた設計の見分け方
 
-ページの「Claude に渡す」で写す文は `<!-- kujata-design: 題 -->` で始まる。
-関門 `.claude/hooks/gate-check.sh` はこの印を探すので、ページか関門の片方だけを変えない。
+ページの「Claude に渡す」で写す文は `<!-- ravioli-design: 題 -->` で始まる。
+会話に貼られたら、作者の設計指針として読む。
 
 ## リファレンスを書き直すとき
 

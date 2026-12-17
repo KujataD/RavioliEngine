@@ -11,7 +11,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // Object3D.VS.hlslのTransformDataと並びを合わせる。
 struct TransformData {
@@ -161,7 +161,7 @@ void OpaquePass::CreatePipelineState(IGpu* gpu, IDxcBlob* vertexShader, IDxcBlob
 	description.SampleDesc.Count = 1;
 
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

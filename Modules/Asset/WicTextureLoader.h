@@ -2,7 +2,7 @@
 
 #include "ITextureFileLoader.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// PNGやJPEGをWindowsの機能で読み、ミップマップまで作るクラス。
@@ -12,4 +12,4 @@ public:
 	bool Load(const std::filesystem::path& filePath, ImageData* result) override;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -5,7 +5,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// OSのウィンドウを作り、届いたメッセージを毎フレーム処理するモジュール。
@@ -52,4 +52,4 @@ private:
 	std::vector<std::function<bool(void* windowHandle, uint32_t message, uint64_t wparam, int64_t lparam)>> messageHandlers_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

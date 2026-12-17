@@ -2,7 +2,7 @@
 
 #include "Core/Math/Vector3.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 struct Triangle {
 	Vector3 vertices[3];
@@ -35,4 +35,4 @@ struct Plane {
 	float distance;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include "Interface/IRenderQueue.h"
 #include "SceneGraph/GameObject.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 SkinnedMeshRenderer::SkinnedMeshRenderer(MeshHandle mesh, TextureHandle texture) {
 	mesh_ = mesh;
@@ -25,4 +25,4 @@ void SkinnedMeshRenderer::SetSkinMatrices(const std::vector<Matrix4x4>& skinMatr
 	skinMatrices_ = skinMatrices;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

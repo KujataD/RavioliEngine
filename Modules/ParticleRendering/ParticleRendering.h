@@ -7,7 +7,7 @@
 #include <memory>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 中身はParticleRendering.cppだけが知っていればよいので、クラスの名前だけを伝える。
 class ParticleShapeTable;
@@ -42,4 +42,4 @@ private:
 	bool hasWarnedTooManyRequests_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

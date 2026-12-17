@@ -1,6 +1,6 @@
 #include "SpriteLayout.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 Matrix4x4 MakeSpriteMatrix(const SpriteData& sprite, const Vector2& screenSize) {
 	const Vector2 pivotPoint = {
@@ -23,4 +23,4 @@ Matrix4x4 MakeSpriteUVTransform(const Vector2& offset, const Vector2& scale, flo
 	return uvTransform;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

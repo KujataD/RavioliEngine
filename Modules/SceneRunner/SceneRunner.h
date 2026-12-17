@@ -7,7 +7,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// Sceneを毎フレーム更新し、登録されたシーンへの切り替えも行うモジュールで、描画がなくても動く。
@@ -38,4 +38,4 @@ private:
 	bool hasNextScene_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

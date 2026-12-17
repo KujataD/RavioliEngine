@@ -2,11 +2,11 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void FrameLoop::Register(FramePhase phase, std::function<void()> callback) {
-	KUJATA_ASSERT(phase >= 0 && phase < kFramePhaseCount);
-	KUJATA_ASSERT(callback != nullptr);
+	RAVIOLI_ASSERT(phase >= 0 && phase < kFramePhaseCount);
+	RAVIOLI_ASSERT(callback != nullptr);
 
 	callbacks_[phase].push_back(callback);
 }
@@ -42,4 +42,4 @@ void FrameLoop::RunFrame() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ポインタで受け取るだけなので、クラスの名前だけを伝える。
 class IRenderQueue;
@@ -18,4 +18,4 @@ public:
 	virtual void SubmitRender(IRenderQueue* renderQueue) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

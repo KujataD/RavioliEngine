@@ -2,7 +2,7 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 背景を塗る色で、RGBAを0から1で表す。
 static const float kClearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -17,7 +17,7 @@ std::vector<std::string> Gpu::GetRequiredServices() {
 
 void Gpu::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	IWindow* window = static_cast<IWindow*>(services.Get(kWindowServiceName));
-	KUJATA_ASSERT(window != nullptr);
+	RAVIOLI_ASSERT(window != nullptr);
 	window_ = window;
 
 	debugMessages_.EnableDebugLayer();
@@ -75,7 +75,7 @@ uint32_t Gpu::GetRenderTargetHeight() {
 uint64_t Gpu::GetTimestampFrequency() {
 	UINT64 frequency = 0;
 	const HRESULT result = commandContext_.GetQueue()->GetTimestampFrequency(&frequency);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	return frequency;
 }
 
@@ -84,7 +84,7 @@ void Gpu::CreateDepthShaderView(D3D12_CPU_DESCRIPTOR_HANDLE destination) {
 }
 
 void Gpu::BeginDepthRead(ID3D12GraphicsCommandList* list) {
-	KUJATA_ASSERT(!isReadingDepth_);
+	RAVIOLI_ASSERT(!isReadingDepth_);
 	isReadingDepth_ = true;
 
 	// 読んでいる深度は描き先につないでおけないので、描き先だけをつなぐ。
@@ -94,7 +94,7 @@ void Gpu::BeginDepthRead(ID3D12GraphicsCommandList* list) {
 }
 
 void Gpu::EndDepthRead(ID3D12GraphicsCommandList* list) {
-	KUJATA_ASSERT(isReadingDepth_);
+	RAVIOLI_ASSERT(isReadingDepth_);
 	isReadingDepth_ = false;
 
 	depthBuffer_.TransitionToWrite(list);
@@ -129,7 +129,7 @@ void Gpu::BeginFrame() {
 
 void Gpu::EndFrame() {
 	// EndDepthReadの呼び忘れは、次のフレームの描画を壊すので止める。
-	KUJATA_ASSERT(!isReadingDepth_);
+	RAVIOLI_ASSERT(!isReadingDepth_);
 
 	swapChain_.TransitionToPresent(commandContext_.GetList());
 	commandContext_.Execute();
@@ -146,7 +146,7 @@ void Gpu::EndFrame() {
 void Gpu::StopIfGpuErrorFound() {
 	// Releaseではアサートが消えるので、呼び出しを条件の中に書かない。
 	const bool hasError = debugMessages_.PrintProblems();
-	KUJATA_ASSERT(!hasError);
+	RAVIOLI_ASSERT(!hasError);
 }
 
 void Gpu::ResizeIfWindowChanged() {
@@ -166,4 +166,4 @@ void Gpu::ResizeIfWindowChanged() {
 	depthBuffer_.Resize(device_.GetDevice(), width, height);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

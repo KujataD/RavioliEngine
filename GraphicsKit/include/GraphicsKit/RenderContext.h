@@ -4,7 +4,7 @@
 
 #include <d3d12.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 1回の描画で、どの工程にも共通に渡す情報。
@@ -23,4 +23,4 @@ struct RenderContext {
 	Matrix4x4 viewProjection;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -2,7 +2,7 @@
 
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 割り当てのどれか1つでも押していればtrueを返す。
@@ -205,4 +205,4 @@ void InputActions::WarnOnce(const std::string& message) {
 	warnedMessages_.insert(message);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

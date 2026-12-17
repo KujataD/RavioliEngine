@@ -7,7 +7,7 @@
 #include <memory>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kSceneServiceName = "Scene";
@@ -59,4 +59,4 @@ private:
 	std::vector<std::function<void(GameObject*)>> destroyListeners_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

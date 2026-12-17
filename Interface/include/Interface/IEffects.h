@@ -4,7 +4,7 @@
 #include "Core/Math/Vector4.h"
 #include "Interface/AssetHandle.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kEffectsServiceName = "Effects";
@@ -82,4 +82,4 @@ public:
 	virtual void Clear() = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

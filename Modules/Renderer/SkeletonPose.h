@@ -7,7 +7,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 骨1本の、親から見た位置と回転と拡大。
@@ -34,4 +34,4 @@ void BlendPoses(const std::vector<BonePose>& from, const std::vector<BonePose>& 
 /// </summary>
 void ComputeSkinMatrices(const SkeletonData& skeleton, const std::vector<BonePose>& poses, std::vector<Matrix4x4>* skinMatrices);
 
-} // namespace KujataEngine
+} // namespace Ravioli

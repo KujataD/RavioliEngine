@@ -4,7 +4,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 ComPtr<ID3D12Resource> CreateGpuBuffer(ID3D12Device* device, UINT64 sizeInBytes, D3D12_RESOURCE_FLAGS flags) {
 	D3D12_HEAP_PROPERTIES heapProperties = {};
@@ -23,8 +23,8 @@ ComPtr<ID3D12Resource> CreateGpuBuffer(ID3D12Device* device, UINT64 sizeInBytes,
 	// バッファはCOMMONで作れば、コピーや読み込みのときにGPUが必要な状態へ自動で切り替える。
 	ComPtr<ID3D12Resource> buffer;
 	const HRESULT result = device->CreateCommittedResource(&heapProperties, D3D12_HEAP_FLAG_NONE, &description, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&buffer));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	return buffer;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

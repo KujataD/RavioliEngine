@@ -3,7 +3,7 @@
 #include <functional>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 1フレームの中の段階で、上から順に実行される。
@@ -50,4 +50,4 @@ private:
 	bool isQuitRequested_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

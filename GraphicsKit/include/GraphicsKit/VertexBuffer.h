@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 頂点のデータをGPUから読める場所に置くクラス。
@@ -25,4 +25,4 @@ private:
 	D3D12_VERTEX_BUFFER_VIEW view_ = {};
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

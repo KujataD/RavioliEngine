@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ピクセルごとの奥行きを覚えて、手前の物だけを残すためのバッファ。
@@ -62,4 +62,4 @@ private:
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> viewHeap_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

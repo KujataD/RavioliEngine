@@ -4,11 +4,11 @@
 
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void ServiceRegistry::Register(const std::string& name, void* service) {
-	KUJATA_ASSERT(service != nullptr);
-	KUJATA_ASSERT(services_.count(name) == 0);
+	RAVIOLI_ASSERT(service != nullptr);
+	RAVIOLI_ASSERT(services_.count(name) == 0);
 
 	services_[name] = service;
 }
@@ -21,4 +21,4 @@ void* ServiceRegistry::Get(const std::string& name) {
 	return services_[name];
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

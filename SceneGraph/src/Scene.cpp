@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 GameObject* Scene::CreateGameObject() {
 	gameObjects_.push_back(std::make_unique<GameObject>());
@@ -64,4 +64,4 @@ void Scene::UpdateWorldTransforms() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

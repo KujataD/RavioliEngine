@@ -10,7 +10,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // RootSignatureの中で、定数バッファとテクスチャの表が何番目の入口か。
 static const UINT kConstantsRootParameterIndex = 0;
@@ -43,7 +43,7 @@ bool FullscreenEffect::Initialize(IGpu* gpu, IRenderPasses* renderPasses, const 
 }
 
 D3D12_CPU_DESCRIPTOR_HANDLE FullscreenEffect::GetTextureDestination() {
-	KUJATA_ASSERT(isReady_);
+	RAVIOLI_ASSERT(isReady_);
 	return shaderResourceHeap_->GetCpuHandle(textureIndex_);
 }
 
@@ -123,7 +123,7 @@ void FullscreenEffect::CreatePipelineState(IGpu* gpu, const void* vertexShader, 
 	description.SampleDesc.Count = 1;
 
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -4,7 +4,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 画面に出す画像の形式で、RGBAが各8ビット。
 static const DXGI_FORMAT kBackBufferFormat = DXGI_FORMAT_R8G8B8A8_UNORM;
@@ -26,7 +26,7 @@ void SwapChain::Resize(ID3D12Device* device, UINT width, UINT height) {
 
 	// 枚数と形式は0を渡すと今のまま変えない。
 	const HRESULT result = swapChain_->ResizeBuffers(0, width, height, DXGI_FORMAT_UNKNOWN, 0);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	width_ = width;
 	height_ = height;
@@ -55,7 +55,7 @@ DXGI_FORMAT SwapChain::GetRenderTargetFormat() {
 void SwapChain::Present() {
 	// 1を渡すと、画面の更新に合わせて待つ。
 	const HRESULT result = swapChain_->Present(1, 0);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	backBufferIndex_ = swapChain_->GetCurrentBackBufferIndex();
 }
@@ -77,15 +77,15 @@ void SwapChain::CreateSwapChain(IDXGIFactory7* factory, ID3D12CommandQueue* queu
 	HWND hwnd = static_cast<HWND>(window->GetNativeHandle());
 	ComPtr<IDXGISwapChain1> createdSwapChain;
 	HRESULT result = factory->CreateSwapChainForHwnd(queue, hwnd, &description, nullptr, nullptr, &createdSwapChain);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// GetCurrentBackBufferIndexを使うには新しい型が要る。
 	result = createdSwapChain.As(&swapChain_);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// 全画面はまだ作らないので、Alt+Enterで排他的な全画面に切り替わらないようにする。
 	result = factory->MakeWindowAssociation(hwnd, DXGI_MWA_NO_ALT_ENTER);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	backBufferIndex_ = swapChain_->GetCurrentBackBufferIndex();
 }
@@ -95,7 +95,7 @@ void SwapChain::CreateRenderTargetViewHeap(ID3D12Device* device) {
 	heapDescription.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
 	heapDescription.NumDescriptors = kBackBufferCount;
 	const HRESULT result = device->CreateDescriptorHeap(&heapDescription, IID_PPV_ARGS(&renderTargetViewHeap_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// RTV1個の大きさはGPUによって違うので、聞いてからずらす。
 	renderTargetViewSize_ = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
@@ -111,7 +111,7 @@ void SwapChain::CreateRenderTargetViews(ID3D12Device* device) {
 	D3D12_CPU_DESCRIPTOR_HANDLE handle = renderTargetViewHeap_->GetCPUDescriptorHandleForHeapStart();
 	for (UINT i = 0; i < kBackBufferCount; i++) {
 		result = swapChain_->GetBuffer(i, IID_PPV_ARGS(&backBuffers_[i]));
-		KUJATA_ASSERT(SUCCEEDED(result));
+		RAVIOLI_ASSERT(SUCCEEDED(result));
 
 		device->CreateRenderTargetView(backBuffers_[i].Get(), &viewDescription, handle);
 		handle.ptr += renderTargetViewSize_;
@@ -128,4 +128,4 @@ void SwapChain::Transition(ID3D12GraphicsCommandList* list, D3D12_RESOURCE_STATE
 	list->ResourceBarrier(1, &barrier);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

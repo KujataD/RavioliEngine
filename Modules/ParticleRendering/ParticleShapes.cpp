@@ -9,7 +9,7 @@
 #include <random>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 同じ引数なら毎回同じ形になるように、乱数の種を決めておく。
 static const uint32_t kRandomSeed = 20240229;
@@ -178,4 +178,4 @@ ParticleShape CreateMeshSurfaceParticleShape(const MeshData& mesh, const ImageDa
 	return shape;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -2,7 +2,7 @@
 
 #include "ISoundFileLoader.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// WAVファイルを、解く必要がないので自前で読むクラス。
@@ -12,4 +12,4 @@ public:
 	bool Load(const std::filesystem::path& filePath, SoundData* result) override;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

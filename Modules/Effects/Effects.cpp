@@ -11,7 +11,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 粒が落ちて止まる床の高さ。
 static const float kFloorHeight = 0.03f;
@@ -31,16 +31,16 @@ std::vector<std::string> Effects::GetRequiredServices() {
 
 void Effects::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	IRenderPasses* renderPasses = static_cast<IRenderPasses*>(services.Get(kRenderPassesServiceName));
-	KUJATA_ASSERT(renderPasses != nullptr);
+	RAVIOLI_ASSERT(renderPasses != nullptr);
 
 	IGpu* gpu = static_cast<IGpu*>(services.Get(kGpuServiceName));
-	KUJATA_ASSERT(gpu != nullptr);
+	RAVIOLI_ASSERT(gpu != nullptr);
 
 	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
-	KUJATA_ASSERT(assets != nullptr);
+	RAVIOLI_ASSERT(assets != nullptr);
 
 	time_ = static_cast<ITime*>(services.Get(kTimeServiceName));
-	KUJATA_ASSERT(time_ != nullptr);
+	RAVIOLI_ASSERT(time_ != nullptr);
 
 	assets_ = assets;
 	gpu_ = gpu;
@@ -150,4 +150,4 @@ Vector3 Effects::RandomDirection() {
 	return {std::sin(angle) * side, up, std::cos(angle) * side};
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

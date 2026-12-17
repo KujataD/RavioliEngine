@@ -4,7 +4,7 @@
 
 #include <filesystem>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 音のファイル形式ごとの読み込みを担当する窓口。
@@ -19,4 +19,4 @@ public:
 	virtual bool Load(const std::filesystem::path& filePath, SoundData* result) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

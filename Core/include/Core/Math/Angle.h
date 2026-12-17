@@ -2,7 +2,7 @@
 
 #include "Core/Math/Vector3.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 角度を-πからπの範囲に収める。
 float WrapAngle(float angle);
@@ -13,4 +13,4 @@ float LerpShortAngle(float a, float b, float t);
 // 進む向きを向く、X軸とY軸の回転を返す。
 Vector3 LookAt(const Vector3& velocity);
 
-} // namespace KujataEngine
+} // namespace Ravioli

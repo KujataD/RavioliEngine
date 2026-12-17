@@ -5,7 +5,7 @@
 
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kInputActionsServiceName = "InputActions";
@@ -90,4 +90,4 @@ public:
 	virtual Vector2 GetMousePosition() = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

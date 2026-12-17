@@ -4,7 +4,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 頂点を使う順番をGPUから読める場所に置くクラス。
@@ -29,4 +29,4 @@ private:
 	UINT indexCount_ = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

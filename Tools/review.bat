@@ -12,7 +12,7 @@ set "GIT_CONFIG_VALUE_0=false"
 rem Untracked files are sent only when they look like source and are small, so keys and huge files are not uploaded.
 set "UNTRACKED=git ls-files --others --exclude-standard -- *.h *.hpp *.cpp *.hlsl *.hlsli *.props *.vcxproj *.ps1 *.bat *.md"
 set "MAX_BYTES=200000"
-set "DIFF_FILE=%TEMP%\kujata-review-%RANDOM%.diff"
+set "DIFF_FILE=%TEMP%\ravioli-review-%RANDOM%.diff"
 
 set "HAS_CHANGES="
 git diff --quiet HEAD || set "HAS_CHANGES=1"

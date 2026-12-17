@@ -9,17 +9,17 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void ShaderCompiler::Initialize() {
 	HRESULT result = DxcCreateInstance(CLSID_DxcUtils, IID_PPV_ARGS(&utils_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	result = DxcCreateInstance(CLSID_DxcCompiler, IID_PPV_ARGS(&compiler_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	result = utils_->CreateDefaultIncludeHandler(&includeHandler_);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
 ComPtr<IDxcBlob> ShaderCompiler::Compile(const std::wstring& filePath, const wchar_t* profile) {
@@ -46,26 +46,26 @@ ComPtr<IDxcBlob> ShaderCompiler::Compile(const std::wstring& filePath, const wch
 
 	ComPtr<IDxcResult> compileResult;
 	HRESULT result = compiler_->Compile(&source, arguments.data(), static_cast<UINT32>(arguments.size()), includeHandler_.Get(), IID_PPV_ARGS(&compileResult));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	ComPtr<IDxcBlobUtf8> errors;
 	result = compileResult->GetOutput(DXC_OUT_ERRORS, IID_PPV_ARGS(&errors), nullptr);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	if (errors != nullptr && errors->GetStringLength() > 0) {
 		printf("[シェーダー] %s\n", errors->GetStringPointer());
 	}
 
 	HRESULT compileStatus = S_OK;
 	result = compileResult->GetStatus(&compileStatus);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	if (FAILED(compileStatus)) {
 		return nullptr;
 	}
 
 	ComPtr<IDxcBlob> shader;
 	result = compileResult->GetOutput(DXC_OUT_OBJECT, IID_PPV_ARGS(&shader), nullptr);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	return shader;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

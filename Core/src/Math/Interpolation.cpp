@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 float Lerp(float f1, float f2, float t) { return f1 + (f2 - f1) * t; }
 
@@ -49,4 +49,4 @@ Vector3 Bezier(const Vector3& p0, const Vector3& p1, const Vector3& p2, float t)
 	return Lerp(a, b, t);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

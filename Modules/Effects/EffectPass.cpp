@@ -9,7 +9,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // Effect.VS.hlslのEffectConstantsと並びを合わせる。
 struct EffectConstants {
@@ -44,7 +44,7 @@ void EffectPass::Initialize(IGpu* gpu, IRenderPasses* renderPasses, const std::f
 
 	buffer_ = CreateUploadBuffer(device, sizeof(EffectSprite) * kMaxEffectSpriteCount);
 	const HRESULT result = buffer_->Map(0, nullptr, reinterpret_cast<void**>(&mappedSprites_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// Effect.VS.hlslのStructuredBuffer<EffectSprite>として読むための名札を、棚に置く。
 	D3D12_SHADER_RESOURCE_VIEW_DESC viewDescription = {};
@@ -176,7 +176,7 @@ void EffectPass::CreatePipelineState(IGpu* gpu, IDxcBlob* vertexShader, IDxcBlob
 	description.SampleDesc.Count = 1;
 
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

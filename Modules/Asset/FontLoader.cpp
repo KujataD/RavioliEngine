@@ -5,7 +5,7 @@
 
 #include <utility>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 bool FontLoader::Load(const std::filesystem::path& filePath, FontData* font, std::filesystem::path* texturePath, std::string* errorMessage) {
 	Json json;
@@ -42,4 +42,4 @@ bool FontLoader::Load(const std::filesystem::path& filePath, FontData* font, std
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

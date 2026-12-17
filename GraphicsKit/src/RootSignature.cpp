@@ -4,17 +4,17 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 ComPtr<ID3D12RootSignature> CreateRootSignatureFromDescription(ID3D12Device* device, const D3D12_ROOT_SIGNATURE_DESC& description) {
 	ComPtr<ID3DBlob> serialized;
 	ComPtr<ID3DBlob> errors;
 	HRESULT result = D3D12SerializeRootSignature(&description, D3D_ROOT_SIGNATURE_VERSION_1, &serialized, &errors);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	ComPtr<ID3D12RootSignature> rootSignature;
 	result = device->CreateRootSignature(0, serialized->GetBufferPointer(), serialized->GetBufferSize(), IID_PPV_ARGS(&rootSignature));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	return rootSignature;
 }
 
@@ -57,4 +57,4 @@ D3D12_STATIC_SAMPLER_DESC MakeWrapLinearSampler(UINT shaderRegister, D3D12_SHADE
 	return sampler;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

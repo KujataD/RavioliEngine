@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// エンジン全体の行ベクトルの規約に合わせた、回転を表すクオータニオン。
@@ -258,4 +258,4 @@ struct Quaternion {
 	}
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 入口の決まり：定数は定数バッファの場所をルートCBVで直接渡し、バッファとテクスチャは棚に置いた名札を表で渡す。
 
@@ -32,4 +32,4 @@ D3D12_ROOT_PARAMETER MakeConstantsParameter(UINT shaderRegister, D3D12_SHADER_VI
 /// </summary>
 D3D12_STATIC_SAMPLER_DESC MakeWrapLinearSampler(UINT shaderRegister, D3D12_SHADER_VISIBILITY visibility);
 
-} // namespace KujataEngine
+} // namespace Ravioli

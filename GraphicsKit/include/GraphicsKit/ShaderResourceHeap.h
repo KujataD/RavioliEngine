@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// テクスチャの名札を並べておく、シェーダーから見える棚。
@@ -45,4 +45,4 @@ private:
 	UINT descriptorSize_ = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -7,7 +7,7 @@
 #include <cstdio>
 #include <cstring>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 static_assert(sizeof(ParticleTarget) == 36, "ParticleTargetの大きさが変わったらParticleDraw.VS.hlslとParticleSimulation.CS.hlslも直す。");
 
@@ -26,7 +26,7 @@ void ParticleShapeTable::Initialize(ID3D12Device* device, ShaderResourceHeap* sh
 }
 
 ParticleShapeHandle ParticleShapeTable::Add(const ParticleShape& shape) {
-	KUJATA_ASSERT(device_ != nullptr);
+	RAVIOLI_ASSERT(device_ != nullptr);
 
 	if (shape.targets.empty()) {
 		printf("集まる先のない形なので、代わりの1粒を使います。\n");
@@ -49,7 +49,7 @@ ParticleShapeHandle ParticleShapeTable::Add(const ParticleShape& shape) {
 	upload.uploadBuffer = CreateUploadBuffer(device_, bufferSize);
 	void* mappedMemory = nullptr;
 	const HRESULT result = upload.uploadBuffer->Map(0, nullptr, &mappedMemory);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	memcpy(mappedMemory, shape.targets.data(), bufferSize);
 	upload.uploadBuffer->Unmap(0, nullptr);
 
@@ -128,4 +128,4 @@ const GpuParticleShape& ParticleShapeTable::Get(ParticleShapeHandle handle) cons
 	return shapes_[handle.id];
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

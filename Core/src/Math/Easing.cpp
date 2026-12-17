@@ -1,6 +1,6 @@
 #include "Core/Math/Easing.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 namespace Easing {
 
 float GetEaseCalc(float t, EaseType easeType) {
@@ -57,4 +57,4 @@ float GetEaseCalc(float t, EaseType easeType) {
 }
 
 } // namespace Easing
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 class Vector3 {
 public:
@@ -60,4 +60,4 @@ Vector3 Perpendicular(const Vector3& vector);
 // 長さがmaxを超えていたら、向きはそのままでmaxに縮める。
 Vector3 Limit(Vector3 v, float max);
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -8,7 +8,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// imguiを初期化し、毎フレームの開始と描画をするモジュールで、USE_IMGUIがない構成では何もしない。
@@ -48,4 +48,4 @@ private:
 	std::vector<UINT> freeIndices_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

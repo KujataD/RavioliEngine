@@ -8,7 +8,7 @@
 
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void LineBatches::Clear() {
 	thinDepthTested.clear();
@@ -34,13 +34,13 @@ std::vector<std::string> LineRendering::GetRequiredServices() {
 
 void LineRendering::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	IRenderPasses* renderPasses = static_cast<IRenderPasses*>(services.Get(kRenderPassesServiceName));
-	KUJATA_ASSERT(renderPasses != nullptr);
+	RAVIOLI_ASSERT(renderPasses != nullptr);
 
 	IGpu* gpu = static_cast<IGpu*>(services.Get(kGpuServiceName));
-	KUJATA_ASSERT(gpu != nullptr);
+	RAVIOLI_ASSERT(gpu != nullptr);
 
 	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
-	KUJATA_ASSERT(assets != nullptr);
+	RAVIOLI_ASSERT(assets != nullptr);
 
 	pass_->Initialize(gpu, renderPasses, assets->GetEngineResourcesDirectory(), &batches_);
 	renderPasses->AddPass(pass_.get(), RenderStage::Debug, 0);
@@ -102,4 +102,4 @@ void LineRendering::SubmitThickLine(const Vector3& start, const Vector3& end, co
 	segments.push_back(segment);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

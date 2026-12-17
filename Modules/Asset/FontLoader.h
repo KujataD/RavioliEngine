@@ -5,7 +5,7 @@
 #include <filesystem>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 文字の画像の横に置いたJSONの表を読み、FontDataの文字の表を作るクラス。画像そのものは読まない。
@@ -19,4 +19,4 @@ public:
 	bool Load(const std::filesystem::path& filePath, FontData* font, std::filesystem::path* texturePath, std::string* errorMessage);
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

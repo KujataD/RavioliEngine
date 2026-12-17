@@ -5,7 +5,7 @@
 #include <filesystem>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // nlohmannの名前を書かずに済むようにする別名。
 using Json = nlohmann::json;
@@ -22,4 +22,4 @@ bool LoadJsonFile(const std::filesystem::path& filePath, Json* json, std::string
 /// </summary>
 bool SaveJsonFile(const std::filesystem::path& filePath, const Json& json, std::string* errorMessage);
 
-} // namespace KujataEngine
+} // namespace Ravioli

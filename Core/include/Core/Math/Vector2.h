@@ -2,7 +2,7 @@
 #include <cmath>
 #include <math.h>
 
-namespace KujataEngine{
+namespace Ravioli{
 
 class Matrix3x3;
 

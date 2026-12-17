@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <filesystem>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// exeの場所から、ゲームのデータがあるフォルダを求める。
@@ -61,4 +61,4 @@ void Asset::Shutdown() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -2,7 +2,7 @@
 
 #include "Interface/ParticleData.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kParticleRendererServiceName = "ParticleRenderer";
@@ -28,4 +28,4 @@ public:
 	virtual void SubmitParticles(const ParticleRequest& request) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

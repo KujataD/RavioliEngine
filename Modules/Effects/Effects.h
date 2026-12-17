@@ -10,7 +10,7 @@
 #include <random>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 中身はEffects.cppだけが知っていればよいので、クラスの名前だけを伝える。
 class EffectPass;
@@ -117,4 +117,4 @@ private:
 	std::mt19937 random_{20261209};
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

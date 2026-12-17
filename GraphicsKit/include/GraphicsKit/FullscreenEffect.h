@@ -8,7 +8,7 @@
 #include <filesystem>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 class IRenderPasses;
 class ShaderResourceHeap;
@@ -59,4 +59,4 @@ private:
 	ConstantBuffer constantBuffer_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

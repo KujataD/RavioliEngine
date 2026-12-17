@@ -10,7 +10,7 @@
 // d3dx12.hが使うIIDの定義が入っている。
 #pragma comment(lib, "dxguid.lib")
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// APIに依存しない画素の形式を、DirectXの形式に変換する。
@@ -40,7 +40,7 @@ void Texture::Initialize(ID3D12Device* device, ShaderResourceHeap* heap, const I
 	heapProperties.Type = D3D12_HEAP_TYPE_DEFAULT;
 
 	const HRESULT result = device->CreateCommittedResource(&heapProperties, D3D12_HEAP_FLAG_NONE, &description, D3D12_RESOURCE_STATE_COPY_DEST, nullptr, IID_PPV_ARGS(&resource_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	const UINT64 uploadBufferSize = GetRequiredIntermediateSize(resource_.Get(), 0, mipCount);
 	uploadBuffer_ = CreateUploadBuffer(device, static_cast<UINT>(uploadBufferSize));
@@ -86,4 +86,4 @@ void Texture::Bind(ID3D12GraphicsCommandList* list, UINT rootParameterIndex) {
 	list->SetGraphicsRootDescriptorTable(rootParameterIndex, gpuHandle_);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

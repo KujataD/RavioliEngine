@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void PrintAssertFailure(const char* condition, const char* file, int line) {
 	printf("アサート失敗: %s\n場所: %s(%d)\n", condition, file, line);
@@ -18,4 +18,4 @@ void ExitAfterAssertFailure() {
 	exit(EXIT_FAILURE);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

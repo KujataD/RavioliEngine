@@ -5,7 +5,7 @@
 #include "Interface/AssetHandle.h"
 #include "Interface/IRenderable.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 付いているGameObjectの位置にメッシュを描くコンポーネント。
@@ -27,4 +27,4 @@ private:
 	TextureHandle texture_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

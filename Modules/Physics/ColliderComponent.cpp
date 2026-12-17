@@ -6,7 +6,7 @@
 #include <atomic>
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 namespace {
 
@@ -403,4 +403,4 @@ AABB CapsuleColliderComponent::GetWorldAABB() const {
 	return aabb;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

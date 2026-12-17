@@ -3,7 +3,7 @@
 #include <filesystem>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// UTF-8の文字列をパスに変換する。
@@ -15,4 +15,4 @@ std::filesystem::path MakePathFromUtf8(const std::string& utf8Text);
 /// </summary>
 std::string MakeUtf8FromPath(const std::filesystem::path& filePath);
 
-} // namespace KujataEngine
+} // namespace Ravioli

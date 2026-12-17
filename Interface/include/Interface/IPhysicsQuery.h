@@ -4,7 +4,7 @@
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kPhysicsQueryServiceName = "PhysicsQuery";
@@ -38,4 +38,4 @@ public:
 	virtual bool Raycast(const Vector3& origin, const Vector3& direction, float maxDistance, uint32_t layerMask, RaycastHit* hit) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

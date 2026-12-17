@@ -10,7 +10,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ParticleDraw.VS.hlslとParticleDraw.PS.hlslのDrawConstantsと並びを合わせ、HLSLの16バイトの区切りに合うように詰め物を入れる。
 struct DrawConstants {
@@ -154,7 +154,7 @@ void ParticleDrawPass::CreatePipelineState(IGpu* gpu, IDxcBlob* vertexShader, ID
 	description.SampleDesc.Count = 1;
 
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

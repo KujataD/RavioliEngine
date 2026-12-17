@@ -5,7 +5,7 @@
 #include "Core/Math/Matrix4x4.h"
 #include "Core/Geometry/Intersection.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 namespace {
 
@@ -138,4 +138,4 @@ void ScenePhysics::IntegrateRigidbodies(Scene& scene, float deltaTime) {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

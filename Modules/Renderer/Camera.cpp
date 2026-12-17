@@ -3,7 +3,7 @@
 #include "SceneGraph/GameObject.h"
 #include "Interface/IRenderQueue.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void Camera::SubmitRender(IRenderQueue* renderQueue) {
 	CameraData cameraData = {};
@@ -15,4 +15,4 @@ void Camera::SubmitRender(IRenderQueue* renderQueue) {
 	renderQueue->SetCamera(cameraData);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

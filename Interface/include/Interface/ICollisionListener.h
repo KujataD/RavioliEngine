@@ -2,7 +2,7 @@
 
 #include "Core/Math/Vector3.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ポインタで持つだけなので、クラスの名前だけを伝える。
 class GameObject;
@@ -56,4 +56,4 @@ public:
 	virtual void OnTriggerExit(GameObject* other) {}
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

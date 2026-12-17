@@ -10,7 +10,7 @@ struct ID3D12CommandQueue;
 struct ID3D12GraphicsCommandList;
 struct D3D12_CPU_DESCRIPTOR_HANDLE;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kGpuServiceName = "Gpu";
@@ -82,4 +82,4 @@ public:
 	virtual void ExecuteImmediately(std::function<void(ID3D12GraphicsCommandList*)> recordCommands) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

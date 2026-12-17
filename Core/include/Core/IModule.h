@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ModuleHubに組み込める機能のまとまりで、各モジュールはこれを継承する。
@@ -45,4 +45,4 @@ public:
 	virtual void Shutdown() {}
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

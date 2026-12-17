@@ -10,7 +10,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 4つのシェーダーのLineConstantsと並びを合わせ、HLSLの16バイトの区切りに合うように詰め物を入れる。
 struct LineConstants {
@@ -59,7 +59,7 @@ void LinePass::Initialize(IGpu* gpu, IRenderPasses* renderPasses, const std::fil
 	// 毎フレーム書き込むので、CPUから書けるバッファを上限の分だけ作り、開いたままにする。
 	thinVertexBuffer_ = CreateUploadBuffer(device, sizeof(LineVertex) * 2 * kMaxThinLineCount);
 	HRESULT result = thinVertexBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&thinVertices_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// 1つに全部が来ることもあるので、どれも上限の本数まで入れられるようにする。
 	IDxcBlob* thickVS = thickVertexShader.Get();
@@ -177,7 +177,7 @@ ThickLineList LinePass::CreateThickLineList(ID3D12Device* device, const std::vec
 	// 毎フレーム書き込むので、CPUから書けるバッファを開いたままにする。同じバッファを上書きするので、名札は1回作ればよい。
 	list.buffer = CreateUploadBuffer(device, sizeof(ThickLineSegment) * kMaxThickLineCount);
 	const HRESULT result = list.buffer->Map(0, nullptr, reinterpret_cast<void**>(&list.segments));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// ThickLine.VS.hlslのStructuredBuffer<ThickLine>として読むための名札を、棚に置く。
 	D3D12_SHADER_RESOURCE_VIEW_DESC viewDescription = {};
@@ -254,8 +254,8 @@ ComPtr<ID3D12PipelineState> LinePass::CreatePipelineState(IGpu* gpu, IDxcBlob* v
 
 	ComPtr<ID3D12PipelineState> pipelineState;
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	return pipelineState;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

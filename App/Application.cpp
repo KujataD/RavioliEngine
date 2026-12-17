@@ -1,6 +1,6 @@
 ﻿#include "Application.h"
 
-using namespace KujataEngine;
+using namespace Ravioli;
 
 Application::Application() : window_(kWindowTitle, kWindowWidth, kWindowHeight) {
 	// ほかのモジュールより先に、今のフレームの秒数を測る。

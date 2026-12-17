@@ -3,7 +3,7 @@
 #include "SceneGraph/Component.h"
 #include "Interface/IRenderable.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 付いているGameObjectの位置と向きからシーンを写すコンポーネント。
@@ -20,4 +20,4 @@ public:
 	float farZ = 100.0f;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

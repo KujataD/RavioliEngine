@@ -7,7 +7,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void GpuDebugMessages::EnableDebugLayer() {
 #ifdef _DEBUG
@@ -39,7 +39,7 @@ void GpuDebugMessages::AttachToDevice(ID3D12Device* device) {
 	filter.DenyList.pSeverityList = deniedSeverities;
 
 	const HRESULT result = infoQueue_->PushStorageFilter(&filter);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 #endif
 }
 
@@ -55,12 +55,12 @@ bool GpuDebugMessages::PrintProblems() {
 		// 1回目で必要な大きさを聞いて、2回目で中身を受け取る。
 		SIZE_T messageSize = 0;
 		HRESULT result = infoQueue_->GetMessage(i, nullptr, &messageSize);
-		KUJATA_ASSERT(SUCCEEDED(result));
+		RAVIOLI_ASSERT(SUCCEEDED(result));
 
 		std::vector<char> buffer(messageSize);
 		D3D12_MESSAGE* message = reinterpret_cast<D3D12_MESSAGE*>(buffer.data());
 		result = infoQueue_->GetMessage(i, message, &messageSize);
-		KUJATA_ASSERT(SUCCEEDED(result));
+		RAVIOLI_ASSERT(SUCCEEDED(result));
 
 		// 情報だけのメッセージは数が多いので、問題があるものだけを出す。
 		const bool isProblem = message->Severity != D3D12_MESSAGE_SEVERITY_INFO && message->Severity != D3D12_MESSAGE_SEVERITY_MESSAGE;
@@ -77,4 +77,4 @@ bool GpuDebugMessages::PrintProblems() {
 	return hasError;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -7,7 +7,7 @@
 #include <cwctype>
 #include <utility>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ファイルの拡張子を小文字にして返す。
@@ -282,4 +282,4 @@ FontHandle AssetLibrary::ReadFontFile(const std::filesystem::path& filePath) {
 	return handle;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include "SceneGraph/GameObject.h"
 #include "Interface/IRenderQueue.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 MeshRenderer::MeshRenderer(MeshHandle mesh, TextureHandle texture) {
 	mesh_ = mesh;
@@ -14,4 +14,4 @@ void MeshRenderer::SubmitRender(IRenderQueue* renderQueue) {
 	renderQueue->Submit(mesh_, texture_, GetOwner()->GetTransform().matWorld_, tint, isUnlit);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

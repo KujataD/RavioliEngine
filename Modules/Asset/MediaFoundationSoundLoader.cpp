@@ -12,7 +12,7 @@
 #pragma comment(lib, "mfreadwrite.lib")
 #pragma comment(lib, "mfuuid.lib")
 
-namespace KujataEngine {
+namespace Ravioli {
 
 using Microsoft::WRL::ComPtr;
 
@@ -110,4 +110,4 @@ bool MediaFoundationSoundLoader::EnsureStarted() {
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

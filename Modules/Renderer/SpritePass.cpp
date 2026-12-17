@@ -12,7 +12,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // Sprite.VS.hlslのTransformDataと並びを合わせる。
 struct SpriteTransformData {
@@ -187,7 +187,7 @@ void SpritePass::CreatePipelineState(IGpu* gpu, IDxcBlob* vertexShader, IDxcBlob
 	description.SampleDesc.Count = 1;
 
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
 void SpritePass::CreateQuad(ID3D12Device* device) {
@@ -204,4 +204,4 @@ void SpritePass::CreateQuad(ID3D12Device* device) {
 	quadIndexBuffer_.Initialize(device, indices, 6);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

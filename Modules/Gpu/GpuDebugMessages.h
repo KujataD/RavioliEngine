@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// DirectXのデバッグレイヤーを有効にして、見つかった問題を受け取るクラス。
@@ -30,4 +30,4 @@ private:
 	Microsoft::WRL::ComPtr<ID3D12InfoQueue> infoQueue_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

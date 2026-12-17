@@ -13,7 +13,7 @@
 #include "RenderQueue.h"
 #include "SkinnedPass.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// Rendererモジュールの中身で、Sceneから描画の依頼を集め、登録された工程を毎フレーム実行する。
@@ -52,4 +52,4 @@ private:
 	bool hasWarnedNoLight_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

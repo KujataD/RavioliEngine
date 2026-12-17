@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 1回の物理の更新で進める時間で、単位は秒。
 static const float kFixedDeltaTime = 1.0f / 60.0f;
@@ -25,10 +25,10 @@ std::vector<std::string> Physics::GetRequiredServices() {
 
 void Physics::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	scene_ = static_cast<Scene*>(services.Get(kSceneServiceName));
-	KUJATA_ASSERT(scene_ != nullptr);
+	RAVIOLI_ASSERT(scene_ != nullptr);
 
 	time_ = static_cast<ITime*>(services.Get(kTimeServiceName));
-	KUJATA_ASSERT(time_ != nullptr);
+	RAVIOLI_ASSERT(time_ != nullptr);
 
 	// 受け取る側がIPhysicsQuery*に戻せるように、void*にする前にIPhysicsQuery*へ変換する。
 	services.Register(kPhysicsQueryServiceName, static_cast<IPhysicsQuery*>(this));
@@ -153,4 +153,4 @@ void Physics::Step() {
 	scene_->UpdateWorldTransforms();
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

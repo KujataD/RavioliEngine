@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 namespace {
 
@@ -114,4 +114,4 @@ float FractalNoise(const Vector3& position, int octaves, float lacunarity, float
 	return Fractal(position.x, position.y, position.z, octaves, lacunarity, gain);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

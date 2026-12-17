@@ -11,7 +11,7 @@
 #include <tuple>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 面の角1つが指す番号で、番号は1から数え、0は指定がないことを表す。
@@ -252,4 +252,4 @@ bool ObjMeshLoader::Load(const std::filesystem::path& filePath, LoadedModelFile*
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

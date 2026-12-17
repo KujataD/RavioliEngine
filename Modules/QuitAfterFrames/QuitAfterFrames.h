@@ -2,7 +2,7 @@
 
 #include "Core/IModule.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 指定のフレーム数を実行したらAppを終了させる、動作確認用のモジュール。
@@ -20,4 +20,4 @@ private:
 	FrameLoop* frameLoop_ = nullptr;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

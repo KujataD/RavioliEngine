@@ -2,7 +2,7 @@
 
 #include "GraphicsKit/RenderContext.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 描画の手順の中の1工程。
@@ -17,4 +17,4 @@ public:
 	virtual void Execute(const RenderContext& context) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

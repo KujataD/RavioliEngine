@@ -4,7 +4,7 @@
 #include <fstream>
 #include <system_error>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 bool LoadJsonFile(const std::filesystem::path& filePath, Json* json, std::string* errorMessage) {
 	std::ifstream stream(filePath, std::ios::binary);
@@ -56,4 +56,4 @@ bool SaveJsonFile(const std::filesystem::path& filePath, const Json& json, std::
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

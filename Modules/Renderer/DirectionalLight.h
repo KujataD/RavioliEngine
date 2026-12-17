@@ -4,7 +4,7 @@
 #include "SceneGraph/Component.h"
 #include "Interface/IRenderable.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 付いているGameObjectの+Zの向きへ進む光で、シーン全体を同じ向きから照らすコンポーネント。
@@ -20,4 +20,4 @@ public:
 	float intensity = 1.0f;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

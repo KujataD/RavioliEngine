@@ -5,7 +5,7 @@
 
 #include <cstring>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void VertexBuffer::Initialize(ID3D12Device* device, const void* vertices, UINT vertexSize, UINT vertexCount) {
 	const UINT bufferSize = vertexSize * vertexCount;
@@ -14,7 +14,7 @@ void VertexBuffer::Initialize(ID3D12Device* device, const void* vertices, UINT v
 
 	void* mappedMemory = nullptr;
 	const HRESULT result = buffer_->Map(0, nullptr, &mappedMemory);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	memcpy(mappedMemory, vertices, bufferSize);
 	buffer_->Unmap(0, nullptr);
 
@@ -27,4 +27,4 @@ void VertexBuffer::Bind(ID3D12GraphicsCommandList* list, UINT slot) {
 	list->IASetVertexBuffers(slot, 1, &view_);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

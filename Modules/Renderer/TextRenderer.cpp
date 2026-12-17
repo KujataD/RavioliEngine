@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 改行の文字コード。
 static const uint32_t kNewLine = 0x0A;
@@ -136,4 +136,4 @@ float TextRenderer::MeasureWidth() const {
 	return std::max(widest, lineWidth);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

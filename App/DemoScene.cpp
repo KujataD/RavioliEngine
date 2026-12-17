@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace KujataEngine;
+using namespace Ravioli;
 
 /// <summary>
 /// 決めた間隔で、付いている物の粒子を崩したり集めたりして、粒を動かす工程を確かめる。

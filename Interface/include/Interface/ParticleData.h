@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 登録した粒子の形を指す番号で、0番は代わりの1粒を表す。
@@ -86,4 +86,4 @@ struct ParticleRequest {
 	uint32_t gatherPointCount = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

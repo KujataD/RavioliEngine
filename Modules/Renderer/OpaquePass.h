@@ -13,7 +13,7 @@
 #include <filesystem>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 不透明な物を、依頼ごとにメッシュと画像を切り替えて描く工程。
@@ -60,4 +60,4 @@ private:
 	ConstantBuffer lightBuffer_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

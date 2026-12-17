@@ -1,7 +1,7 @@
 #pragma once
 #include "Core/Math/Vector3.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 時間や位置を入れると滑らかにつながったおよそ-0.8から0.8の値を返し、yを離して渡すと互いに無関係な揺れになるノイズ。
@@ -23,4 +23,4 @@ float FractalNoise(float x, float y, int octaves, float lacunarity = 2.0f, float
 /// </summary>
 float FractalNoise(const Vector3& position, int octaves, float lacunarity = 2.0f, float gain = 0.5f);
 
-} // namespace KujataEngine
+} // namespace Ravioli

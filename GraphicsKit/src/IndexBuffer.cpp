@@ -5,7 +5,7 @@
 
 #include <cstring>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void IndexBuffer::Initialize(ID3D12Device* device, const uint32_t* indices, UINT indexCount) {
 	indexCount_ = indexCount;
@@ -15,7 +15,7 @@ void IndexBuffer::Initialize(ID3D12Device* device, const uint32_t* indices, UINT
 
 	void* mappedMemory = nullptr;
 	const HRESULT result = buffer_->Map(0, nullptr, &mappedMemory);
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 	memcpy(mappedMemory, indices, bufferSize);
 	buffer_->Unmap(0, nullptr);
 
@@ -32,4 +32,4 @@ UINT IndexBuffer::GetIndexCount() {
 	return indexCount_;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

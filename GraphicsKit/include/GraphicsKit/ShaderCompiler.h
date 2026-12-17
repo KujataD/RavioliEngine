@@ -6,7 +6,7 @@
 #include <string>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// HLSLのファイルをGPUで動く形式に変換するクラス。
@@ -29,4 +29,4 @@ private:
 	Microsoft::WRL::ComPtr<IDxcIncludeHandler> includeHandler_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

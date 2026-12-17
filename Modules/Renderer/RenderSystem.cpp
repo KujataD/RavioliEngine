@@ -7,7 +7,7 @@
 
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // テクスチャの棚に置ける数。
 static const UINT kShaderResourceHeapCapacity = 4096;
@@ -18,16 +18,16 @@ std::vector<std::string> RenderSystem::GetRequiredServices() { return {kGpuServi
 
 void RenderSystem::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	gpu_ = static_cast<IGpu*>(services.Get(kGpuServiceName));
-	KUJATA_ASSERT(gpu_ != nullptr);
+	RAVIOLI_ASSERT(gpu_ != nullptr);
 
 	scene_ = static_cast<Scene*>(services.Get(kSceneServiceName));
-	KUJATA_ASSERT(scene_ != nullptr);
+	RAVIOLI_ASSERT(scene_ != nullptr);
 
 	assets_ = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
-	KUJATA_ASSERT(assets_ != nullptr);
+	RAVIOLI_ASSERT(assets_ != nullptr);
 
 	time_ = static_cast<ITime*>(services.Get(kTimeServiceName));
-	KUJATA_ASSERT(time_ != nullptr);
+	RAVIOLI_ASSERT(time_ != nullptr);
 
 	shaderCompiler_.Initialize();
 	shaderResourceHeap_.Initialize(gpu_->GetDevice(), kShaderResourceHeapCapacity);
@@ -108,4 +108,4 @@ void RenderSystem::Draw() {
 	renderQueue_.Clear();
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include <string>
 #include <map>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 class Scene;
 class GameObject;
@@ -40,4 +40,4 @@ private:
 	std::map<std::string, PairState> pairStates_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

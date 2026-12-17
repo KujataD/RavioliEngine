@@ -2,7 +2,7 @@
 
 #include "Core/Math/Interpolation.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 時刻の順に並んだキーから、timeをはさむ2つのキーの番号と、その間の割合を求める。キーは1つ以上あること。
@@ -112,4 +112,4 @@ void ComputeSkinMatrices(const SkeletonData& skeleton, const std::vector<BonePos
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

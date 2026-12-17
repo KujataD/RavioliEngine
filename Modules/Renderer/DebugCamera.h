@@ -6,7 +6,7 @@
 #include "Interface/IRenderable.h"
 #include "Interface/ITime.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 接続すると元のカメラの位置から始まり、ゲームの時間を止めて自由に見て回れるデバッグ用のカメラ。
@@ -47,4 +47,4 @@ private:
 	float timeScaleBeforeAttach_ = 1.0f;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

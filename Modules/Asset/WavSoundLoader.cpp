@@ -6,7 +6,7 @@
 #include <fstream>
 #include <mmreg.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// WAVファイルを区切るチャンクの先頭。
@@ -60,4 +60,4 @@ bool WavSoundLoader::Load(const std::filesystem::path& filePath, SoundData* resu
 	return !result->formatBytes.empty() && !result->pcmBytes.empty();
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

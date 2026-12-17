@@ -4,7 +4,7 @@
 #include <dxgi1_6.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 使うGPUを選んで、DirectXの窓口であるDeviceを作るクラス。
@@ -27,4 +27,4 @@ private:
 	Microsoft::WRL::ComPtr<ID3D12Device> device_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

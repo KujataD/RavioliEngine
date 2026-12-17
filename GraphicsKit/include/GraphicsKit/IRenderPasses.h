@@ -2,7 +2,7 @@
 
 #include "GraphicsKit/IRenderPass.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ポインタで渡すだけなので、クラスの名前だけを伝える。
 class ShaderCompiler;
@@ -57,4 +57,4 @@ public:
 	virtual ShaderResourceHeap* GetShaderResourceHeap() = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

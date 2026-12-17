@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 読み込んだメッシュを指す番号で、0番は代わりの立方体を表す。
@@ -48,4 +48,4 @@ struct ModelHandles {
 	SkeletonHandle skeleton;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// GPUへの命令書を書いて渡し、完了を待つクラス。
@@ -48,4 +48,4 @@ private:
 	UINT64 fenceValue_ = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

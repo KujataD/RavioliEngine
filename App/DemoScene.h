@@ -1,10 +1,10 @@
 #pragma once
 
-#include "KujataEngine.h"
+#include "Ravioli.h"
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 class Camera;
 }
 
@@ -13,7 +13,7 @@ class Camera;
 /// </summary>
 class DemoScene {
 public:
-	DemoScene(KujataEngine::Scene* scene, KujataEngine::IAssetLibrary* assets, KujataEngine::IInputActions* inputActions, KujataEngine::ITime* time, KujataEngine::IConsoleCommands* consoleCommands, KujataEngine::ILineRenderer* lineRenderer, KujataEngine::IParticleRenderer* particleRenderer);
+	DemoScene(Ravioli::Scene* scene, Ravioli::IAssetLibrary* assets, Ravioli::IInputActions* inputActions, Ravioli::ITime* time, Ravioli::IConsoleCommands* consoleCommands, Ravioli::ILineRenderer* lineRenderer, Ravioli::IParticleRenderer* particleRenderer);
 
 	/// <summary>
 	/// シーンの物を置き、アクションとコマンドを登録する。
@@ -28,11 +28,11 @@ public:
 	float floorThickness = 0.2f;
 
 	// 線の描画を確かめる箱の位置で、目の正面の少し先に置く。
-	KujataEngine::Vector3 lineCheckBoxPosition = {0.0f, 0.5f, 6.0f};
+	Ravioli::Vector3 lineCheckBoxPosition = {0.0f, 0.5f, 6.0f};
 
 	// 粒子の描画を確かめる球と円環の位置で、線の箱の両脇の奥に置く。
-	KujataEngine::Vector3 particleSpherePosition = {-4.0f, 1.2f, 8.0f};
-	KujataEngine::Vector3 particleTorusPosition = {4.0f, 1.2f, 8.0f};
+	Ravioli::Vector3 particleSpherePosition = {-4.0f, 1.2f, 8.0f};
+	Ravioli::Vector3 particleTorusPosition = {4.0f, 1.2f, 8.0f};
 
 	// 粒子1つの粒の数で、重なって明るくなりすぎないように明るさと組で決める。
 	uint32_t particlePointCount = 20000;
@@ -57,7 +57,7 @@ private:
 	/// <summary>
 	/// 指定の形の粒子を置き、決めた間隔で崩しては集める。
 	/// </summary>
-	void CreateBreathingParticles(KujataEngine::ParticleShapeHandle shape, const KujataEngine::Vector3& position);
+	void CreateBreathingParticles(Ravioli::ParticleShapeHandle shape, const Ravioli::Vector3& position);
 
 	/// <summary>
 	/// 粒子の描画を確かめる、球と円環の粒子を置く。
@@ -67,18 +67,18 @@ private:
 	/// <summary>
 	/// 目になるカメラを置いて返す。
 	/// </summary>
-	KujataEngine::Camera* CreateEye();
+	Ravioli::Camera* CreateEye();
 
 	/// <summary>
 	/// ターミナルのdebugcameraで切り替わるデバッグカメラを置く。
 	/// </summary>
-	void CreateDebugCamera(KujataEngine::Camera* mainCamera);
+	void CreateDebugCamera(Ravioli::Camera* mainCamera);
 
-	KujataEngine::Scene* scene_;
-	KujataEngine::IAssetLibrary* assets_;
-	KujataEngine::IInputActions* inputActions_;
-	KujataEngine::ITime* time_;
-	KujataEngine::IConsoleCommands* consoleCommands_;
-	KujataEngine::ILineRenderer* lineRenderer_;
-	KujataEngine::IParticleRenderer* particleRenderer_;
+	Ravioli::Scene* scene_;
+	Ravioli::IAssetLibrary* assets_;
+	Ravioli::IInputActions* inputActions_;
+	Ravioli::ITime* time_;
+	Ravioli::IConsoleCommands* consoleCommands_;
+	Ravioli::ILineRenderer* lineRenderer_;
+	Ravioli::IParticleRenderer* particleRenderer_;
 };

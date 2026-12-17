@@ -4,7 +4,7 @@
 #include <iostream>
 #include <thread>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 行の前後の空白と改行の文字を取り除く。
@@ -103,4 +103,4 @@ void Console::PrintCommandNames() {
 	printf("\n");
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

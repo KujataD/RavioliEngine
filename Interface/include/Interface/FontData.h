@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <unordered_map>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 文字1つ分の、文字の画像の中の場所と送り幅。単位は画像のピクセルで、描くときはこの四角の左上をペンの位置に合わせる。
@@ -51,4 +51,4 @@ struct FontData {
 	}
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

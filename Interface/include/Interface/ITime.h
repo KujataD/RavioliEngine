@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kTimeServiceName = "Time";
@@ -41,4 +41,4 @@ public:
 	virtual float GetRealTimeSinceStartup() = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

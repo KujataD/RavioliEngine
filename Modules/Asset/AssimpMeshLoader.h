@@ -2,7 +2,7 @@
 
 #include "IMeshFileLoader.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// assimpでモデルのファイルを読み、メッシュと画像の名前と骨の親子を取り出すクラス。.fbxに使う。
@@ -13,4 +13,4 @@ public:
 	bool Load(const std::filesystem::path& filePath, LoadedModelFile* result) override;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

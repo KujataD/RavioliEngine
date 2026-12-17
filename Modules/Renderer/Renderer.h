@@ -4,7 +4,7 @@
 
 #include <memory>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 中身はRenderer.cppだけが知っていればよいので、クラスの名前だけを伝える。
 class RenderSystem;
@@ -26,4 +26,4 @@ private:
 	std::unique_ptr<RenderSystem> system_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -4,7 +4,7 @@
 #include "Core/Geometry/Shapes.h"
 #include "Core/Geometry/Segment.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 押し出しと速度の反射に使う接触の情報。
@@ -75,4 +75,4 @@ bool ComputeContact(const Capsule& capsule, const Sphere& sphere, Contact& out);
 bool ComputeContact(const Capsule& a, const Capsule& b, Contact& out);
 bool ComputeContact(const Capsule& capsule, const OBB& obb, Contact& out);
 
-} // namespace KujataEngine
+} // namespace Ravioli

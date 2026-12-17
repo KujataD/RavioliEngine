@@ -2,7 +2,7 @@
 
 #include "ISoundFileLoader.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// mp3などの圧縮された音を、Media Foundationで波形に解くクラス。
@@ -28,4 +28,4 @@ private:
 	bool hasFailedToStart_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

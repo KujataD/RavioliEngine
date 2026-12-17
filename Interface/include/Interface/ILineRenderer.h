@@ -3,7 +3,7 @@
 #include "Core/Math/Vector3.h"
 #include "Core/Math/Vector4.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kLineRendererServiceName = "LineRenderer";
@@ -51,4 +51,4 @@ public:
 	virtual void SubmitThickLine(const Vector3& start, const Vector3& end, const Vector4& color, float thickness, LineWidthUnit unit, bool depthTest = true, LineBlend blend = LineBlend::Alpha) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -4,10 +4,10 @@
 
 #include <Windows.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ウィンドウの種類をOSに登録するときの名前。
-static const wchar_t* const kWindowClassName = L"KujataEngine2Window";
+static const wchar_t* const kWindowClassName = L"RavioliWindow";
 
 /// <summary>
 /// OSがウィンドウにメッセージを届けるたびに呼ばれる。
@@ -35,9 +35,9 @@ static LRESULT CALLBACK WindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARA
 }
 
 Window::Window(const wchar_t* title, int clientWidth, int clientHeight) {
-	KUJATA_ASSERT(title != nullptr);
-	KUJATA_ASSERT(clientWidth > 0);
-	KUJATA_ASSERT(clientHeight > 0);
+	RAVIOLI_ASSERT(title != nullptr);
+	RAVIOLI_ASSERT(clientWidth > 0);
+	RAVIOLI_ASSERT(clientHeight > 0);
 
 	title_ = title;
 	clientWidth_ = clientWidth;
@@ -59,7 +59,7 @@ void Window::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	windowClass.lpszClassName = kWindowClassName;
 	windowClass.hCursor = LoadCursor(nullptr, IDC_ARROW);
 	const ATOM registeredClass = RegisterClass(&windowClass);
-	KUJATA_ASSERT(registeredClass != 0);
+	RAVIOLI_ASSERT(registeredClass != 0);
 
 	// 指定の大きさはタイトルバーと枠を除いた領域なので、枠を含めた大きさに直す。
 	const DWORD windowStyle = WS_OVERLAPPEDWINDOW;
@@ -79,7 +79,7 @@ void Window::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 		instance,
 		nullptr);
 
-	KUJATA_ASSERT(hwnd != nullptr);
+	RAVIOLI_ASSERT(hwnd != nullptr);
 
 	handle_ = hwnd;
 
@@ -177,4 +177,4 @@ void Window::ProcessMessages() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

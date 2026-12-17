@@ -8,7 +8,7 @@
 #include "Interface/IGpu.h"
 #include "SwapChain.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// GPUの部品を順番に動かして、毎フレーム画面に出すモジュール。
@@ -57,4 +57,4 @@ private:
 	bool isReadingDepth_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -6,7 +6,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 画像のデータをGPUへ転送して、シェーダーから使えるようにしたテクスチャ。
@@ -39,4 +39,4 @@ private:
 	D3D12_GPU_DESCRIPTOR_HANDLE gpuHandle_ = {};
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -3,7 +3,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// シェーダーへ毎フレーム渡す値を、描く物の数だけ並べて置くバッファ。
@@ -38,4 +38,4 @@ private:
 	UINT capacity_ = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

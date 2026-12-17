@@ -1,6 +1,6 @@
 #pragma once
 
-namespace KujataEngine {
+namespace Ravioli {
 
 class Scene;
 class ColliderComponent;
@@ -23,4 +23,4 @@ void ResolveCollisionResponse(ColliderComponent* colliderA, ColliderComponent* c
 
 } // namespace ScenePhysics
 
-} // namespace KujataEngine
+} // namespace Ravioli

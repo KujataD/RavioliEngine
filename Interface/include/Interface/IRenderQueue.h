@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 描くときのカメラの情報で、画面の縦横比は描く側が決める。
@@ -90,4 +90,4 @@ public:
 	virtual void SubmitSprite(const SpriteData& sprite) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

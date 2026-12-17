@@ -2,10 +2,10 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void GpuTimer::Initialize(IGpu* gpu, UINT markCount) {
-	KUJATA_ASSERT(markCount > 0);
+	RAVIOLI_ASSERT(markCount > 0);
 	markCount_ = markCount;
 	timestampFrequency_ = gpu->GetTimestampFrequency();
 
@@ -15,7 +15,7 @@ void GpuTimer::Initialize(IGpu* gpu, UINT markCount) {
 	heapDescription.Type = D3D12_QUERY_HEAP_TYPE_TIMESTAMP;
 	heapDescription.Count = markCount;
 	HRESULT result = device->CreateQueryHeap(&heapDescription, IID_PPV_ARGS(&queryHeap_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// タイムスタンプは1つ8バイトで、CPUから読めるメモリに写してから読む。
 	D3D12_HEAP_PROPERTIES heapProperties = {};
@@ -31,11 +31,11 @@ void GpuTimer::Initialize(IGpu* gpu, UINT markCount) {
 	description.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
 	result = device->CreateCommittedResource(&heapProperties, D3D12_HEAP_FLAG_NONE, &description, D3D12_RESOURCE_STATE_COPY_DEST, nullptr, IID_PPV_ARGS(&readbackBuffer_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
 void GpuTimer::Mark(ID3D12GraphicsCommandList* list, UINT markIndex) {
-	KUJATA_ASSERT(markIndex < markCount_);
+	RAVIOLI_ASSERT(markIndex < markCount_);
 
 	// タイムスタンプには始まりがなく、EndQueryだけでその時点の時刻が記録される。
 	list->EndQuery(queryHeap_.Get(), D3D12_QUERY_TYPE_TIMESTAMP, markIndex);
@@ -49,13 +49,13 @@ void GpuTimer::Resolve(ID3D12GraphicsCommandList* list) {
 }
 
 double GpuTimer::ReadMilliseconds(UINT fromMarkIndex, UINT toMarkIndex) {
-	KUJATA_ASSERT(hasResult_);
-	KUJATA_ASSERT(fromMarkIndex < markCount_ && toMarkIndex < markCount_);
+	RAVIOLI_ASSERT(hasResult_);
+	RAVIOLI_ASSERT(fromMarkIndex < markCount_ && toMarkIndex < markCount_);
 
 	const D3D12_RANGE readRange = { 0, sizeof(uint64_t) * markCount_ };
 	uint64_t* timestamps = nullptr;
 	const HRESULT result = readbackBuffer_->Map(0, &readRange, reinterpret_cast<void**>(&timestamps));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	const uint64_t elapsedTicks = timestamps[toMarkIndex] - timestamps[fromMarkIndex];
 
@@ -66,4 +66,4 @@ double GpuTimer::ReadMilliseconds(UINT fromMarkIndex, UINT toMarkIndex) {
 	return static_cast<double>(elapsedTicks) / static_cast<double>(timestampFrequency_) * 1000.0;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

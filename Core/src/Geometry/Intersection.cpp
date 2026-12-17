@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <cassert>
 
-namespace KujataEngine {
+namespace Ravioli {
 bool IsCollision(const Sphere& sphere, const Plane& plane) {
 	float k = std::abs(Dot(plane.normal, sphere.center) - plane.distance);
 	return (k <= sphere.radius);
@@ -705,4 +705,4 @@ bool ComputeContact(const OBB& a, const OBB& b, Contact& out) {
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

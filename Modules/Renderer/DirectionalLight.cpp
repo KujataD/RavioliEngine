@@ -4,7 +4,7 @@
 #include "SceneGraph/GameObject.h"
 #include "Interface/IRenderQueue.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void DirectionalLight::SubmitRender(IRenderQueue* renderQueue) {
 	DirectionalLightData lightData = {};
@@ -15,4 +15,4 @@ void DirectionalLight::SubmitRender(IRenderQueue* renderQueue) {
 	renderQueue->SetDirectionalLight(lightData);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

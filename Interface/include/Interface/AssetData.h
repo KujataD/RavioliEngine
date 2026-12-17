@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 頂点1個分のデータで、PipelineStateの入力とObject3D.VS.hlslのVertexInputと並びを合わせる。
@@ -145,4 +145,4 @@ struct SoundData {
 	std::vector<uint8_t> pcmBytes;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

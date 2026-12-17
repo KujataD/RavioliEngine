@@ -3,7 +3,7 @@
 #include "Core/Math/Matrix4x4.h"
 #include "Core/Math/Quaternion.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ワールド変換データ
@@ -64,4 +64,4 @@ private:
 	WorldTransform& operator=(const WorldTransform&) = delete;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

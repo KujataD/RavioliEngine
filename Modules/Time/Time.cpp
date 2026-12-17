@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 止まった後に一度に大きく進まないようにする上限で、単位は秒。
 static const float kMaxDeltaTime = 1.0f / 30.0f;
@@ -59,4 +59,4 @@ void Time::Measure() {
 	unscaledDeltaTime_ = std::clamp(elapsedTime, 0.0f, kMaxDeltaTime);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

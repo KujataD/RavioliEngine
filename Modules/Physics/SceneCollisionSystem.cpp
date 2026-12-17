@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 namespace {
 
@@ -226,4 +226,4 @@ void SceneCollisionSystem::ForgetGameObject(GameObject* gameObject) {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

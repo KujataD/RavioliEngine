@@ -2,7 +2,7 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 深度の形式で、深度24ビットとステンシル8ビット。
 static const DXGI_FORMAT kDepthFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
@@ -19,7 +19,7 @@ void DepthBuffer::Initialize(ID3D12Device* device, UINT width, UINT height) {
 	heapDescription.Type = D3D12_DESCRIPTOR_HEAP_TYPE_DSV;
 	heapDescription.NumDescriptors = 1;
 	const HRESULT result = device->CreateDescriptorHeap(&heapDescription, IID_PPV_ARGS(&viewHeap_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	CreateBuffer(device, width, height);
 }
@@ -49,7 +49,7 @@ void DepthBuffer::CreateBuffer(ID3D12Device* device, UINT width, UINT height) {
 
 	// 前のバッファはここで手放され、GPUはもう使っていない。
 	const HRESULT result = device->CreateCommittedResource(&heapProperties, D3D12_HEAP_FLAG_NONE, &description, D3D12_RESOURCE_STATE_DEPTH_WRITE, &clearValue, IID_PPV_ARGS(&buffer_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	D3D12_DEPTH_STENCIL_VIEW_DESC viewDescription = {};
 	viewDescription.Format = kDepthFormat;
@@ -96,4 +96,4 @@ void DepthBuffer::Clear(ID3D12GraphicsCommandList* list) {
 	list->ClearDepthStencilView(GetView(), D3D12_CLEAR_FLAG_DEPTH, kFarthestDepth, 0, 0, nullptr);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void RenderPassList::Initialize(ShaderCompiler* shaderCompiler, ShaderResourceHeap* shaderResourceHeap) {
 	shaderCompiler_ = shaderCompiler;
@@ -12,7 +12,7 @@ void RenderPassList::Initialize(ShaderCompiler* shaderCompiler, ShaderResourceHe
 }
 
 void RenderPassList::AddPass(IRenderPass* pass, RenderStage stage, int order) {
-	KUJATA_ASSERT(pass != nullptr);
+	RAVIOLI_ASSERT(pass != nullptr);
 
 	entries_.push_back({ pass, stage, order });
 
@@ -39,4 +39,4 @@ void RenderPassList::Execute(const RenderContext& context) {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

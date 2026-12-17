@@ -6,7 +6,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 円と球の円周を、何本の線で描くかの既定値。
 const int kDefaultLineShapeSegments = 32;
@@ -84,4 +84,4 @@ inline void SubmitLineGrid(ILineRenderer& lines, const Matrix4x4& world, const V
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -4,7 +4,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 1回分の描画の依頼。
@@ -70,4 +70,4 @@ private:
 	std::vector<SpriteData> sprites_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

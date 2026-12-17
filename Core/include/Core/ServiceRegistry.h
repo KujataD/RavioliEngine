@@ -3,7 +3,7 @@
 #include <map>
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// モジュールが他のモジュールを名前で受け取るための登録簿。
@@ -25,4 +25,4 @@ private:
 	std::map<std::string, void*> services_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

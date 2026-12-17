@@ -9,7 +9,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 粒1つ分の動く状態で、ParticleDraw.VS.hlslとParticleSimulation.CS.hlslのParticleStateと並びを合わせる。
 struct ParticleState {
@@ -87,4 +87,4 @@ private:
 	bool hasWarnedTooManyPoints_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

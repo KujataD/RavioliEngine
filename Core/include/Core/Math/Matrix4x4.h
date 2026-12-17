@@ -5,7 +5,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace KujataEngine {
+namespace Ravioli {
 class Matrix4x4 {
 public:
 	float m[4][4];
@@ -48,4 +48,4 @@ Vector3 TransformNormal(const Vector3& v, const Matrix4x4& m);
 // ワールドの位置を、ビューポートの中の画面の位置にする。
 Vector3 ProjectToScreen(const Vector3& worldPosition, float viewportX, float viewportY, float viewportWidth, float viewportHeight, const Matrix4x4& matView, const Matrix4x4& matProjection);
 
-} // namespace KujataEngine
+} // namespace Ravioli

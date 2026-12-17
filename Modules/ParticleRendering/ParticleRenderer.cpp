@@ -3,7 +3,7 @@
 #include "SceneGraph/GameObject.h"
 #include "Interface/IRenderQueue.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 次に作るコンポーネントに渡す番号で、作るたびに増やして重ならないようにする。
 static uint64_t nextInstanceId = 1;
@@ -69,4 +69,4 @@ void ParticleRenderer::SubmitRender(IRenderQueue* /*renderQueue*/) {
 	particleRenderer_->SubmitParticles(request);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

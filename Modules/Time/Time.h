@@ -5,7 +5,7 @@
 
 #include <chrono>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 前のフレームからの秒数を毎フレーム測り、ITimeとして他のモジュールへ渡すモジュール。
@@ -33,4 +33,4 @@ private:
 	float timeScale_ = 1.0f;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

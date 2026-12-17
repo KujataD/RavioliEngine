@@ -15,7 +15,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 預かった粒を、カメラに向いた板で描く工程。深度は比べるだけで書かない。
@@ -63,4 +63,4 @@ private:
 	ConstantBuffer constantBuffer_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

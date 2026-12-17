@@ -11,7 +11,7 @@
 
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 ParticleRendering::ParticleRendering() : shapes_(std::make_unique<ParticleShapeTable>()), instances_(std::make_unique<ParticleInstances>()), simulationPass_(std::make_unique<ParticleSimulationPass>()), drawPass_(std::make_unique<ParticleDrawPass>()) {}
 
@@ -28,13 +28,13 @@ std::vector<std::string> ParticleRendering::GetRequiredServices() {
 
 void ParticleRendering::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	IRenderPasses* renderPasses = static_cast<IRenderPasses*>(services.Get(kRenderPassesServiceName));
-	KUJATA_ASSERT(renderPasses != nullptr);
+	RAVIOLI_ASSERT(renderPasses != nullptr);
 
 	IGpu* gpu = static_cast<IGpu*>(services.Get(kGpuServiceName));
-	KUJATA_ASSERT(gpu != nullptr);
+	RAVIOLI_ASSERT(gpu != nullptr);
 
 	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
-	KUJATA_ASSERT(assets != nullptr);
+	RAVIOLI_ASSERT(assets != nullptr);
 
 	ShaderResourceHeap* shaderResourceHeap = renderPasses->GetShaderResourceHeap();
 	shapes_->Initialize(gpu->GetDevice(), shaderResourceHeap);
@@ -74,4 +74,4 @@ void ParticleRendering::SubmitParticles(const ParticleRequest& request) {
 	requests_.push_back(request);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -1,6 +1,6 @@
 #include "QuitAfterFrames.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 QuitAfterFrames::QuitAfterFrames(int frameCount) {
 	remainingFrames_ = frameCount;
@@ -20,4 +20,4 @@ void QuitAfterFrames::Update() {
 	}
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

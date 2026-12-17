@@ -14,7 +14,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 登録を待つ形をGPUへ転送し、頼まれた粒子の粒をコンピュートシェーダーで動かす工程。
@@ -67,4 +67,4 @@ private:
 	float floatPhase_ = 0.0f;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

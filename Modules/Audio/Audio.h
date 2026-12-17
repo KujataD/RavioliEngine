@@ -8,7 +8,7 @@
 #include <wrl/client.h>
 #include <xaudio2.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// AssetLibraryが読んだ音をXAudio2で鳴らし、IAudioとして他のモジュールやゲームへ渡すモジュール。
@@ -54,4 +54,4 @@ private:
 	uint32_t nextVoiceId_ = 1;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

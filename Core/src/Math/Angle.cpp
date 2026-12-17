@@ -3,7 +3,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 Vector3 LookAt(const Vector3& velocity) {
 	Vector3 rotation{};
@@ -42,4 +42,4 @@ float LerpShortAngle(float a, float b, float t) {
 	return a + diff * t;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

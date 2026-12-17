@@ -8,7 +8,7 @@
 
 #include <string>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 画面に文字を書くコンポーネント。1文字ずつ、文字の画像の一部をuvTransformで切り出してスプライトで描く。
@@ -53,4 +53,4 @@ private:
 	const FontData* fontData_ = nullptr;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

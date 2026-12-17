@@ -6,7 +6,7 @@
 
 #include <utility>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // Rendererへ渡す画素の形式で、ImageFormatのRgba8Srgbに対応する。
 static const DXGI_FORMAT kImageFormat = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
@@ -61,4 +61,4 @@ bool WicTextureLoader::Load(const std::filesystem::path& filePath, ImageData* re
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

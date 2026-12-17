@@ -6,7 +6,7 @@
 #include "Interface/IRenderable.h"
 #include "SceneGraph/Component.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 画面に画像を1枚貼るコンポーネント。GameObjectの位置は使わず、世界の物に隠れない。
@@ -49,4 +49,4 @@ private:
 	TextureHandle texture_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

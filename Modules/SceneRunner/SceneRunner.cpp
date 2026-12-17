@@ -2,7 +2,7 @@
 
 #include <cstdio>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 std::vector<std::string> SceneRunner::GetProvidedServices() {
 	return { kSceneServiceName, kSceneSwitcherServiceName };
@@ -62,4 +62,4 @@ void SceneRunner::ApplySceneChange() {
 	sceneBuilders_[nextSceneName_](&scene_);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

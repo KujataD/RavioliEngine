@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 読み込んだデータをハンドルの番号で持ち、同じファイルは1回だけ読むクラス。
@@ -89,4 +89,4 @@ private:
 	std::map<std::filesystem::path, FontHandle> loadedFonts_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

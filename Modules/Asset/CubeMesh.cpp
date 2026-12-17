@@ -1,6 +1,6 @@
 ﻿#include "CubeMesh.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 MeshData CreateCubeMesh() {
 	MeshData mesh;
@@ -46,4 +46,4 @@ MeshData CreateCubeMesh() {
 	return mesh;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

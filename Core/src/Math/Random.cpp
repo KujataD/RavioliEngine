@@ -1,5 +1,5 @@
 #include "Core/Math/Random.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 std::mt19937_64 Random::randomEngine;
 }

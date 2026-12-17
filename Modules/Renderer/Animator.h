@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// モデルが持つアニメーションを名前で選んで再生し、毎フレームの骨の行列をSkinnedMeshRendererへ渡すコンポーネント。
@@ -97,4 +97,4 @@ private:
 	std::vector<Matrix4x4> skinMatrices_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

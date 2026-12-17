@@ -9,7 +9,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void GpuAssetTable::UploadAll(IGpu* gpu, ShaderResourceHeap* heap, IAssetLibrary* assets) {
 	ID3D12Device* device = gpu->GetDevice();
@@ -90,4 +90,4 @@ void GpuAssetTable::WarnNotUploaded() {
 	hasWarnedNotUploaded_ = true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

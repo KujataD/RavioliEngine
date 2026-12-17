@@ -2,7 +2,7 @@
 
 #include "Core/Math/Vector3.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 始点と終点までの差分で表す線分。
@@ -16,4 +16,4 @@ public:
 // 線分の上で、点に最も近い位置を返す。
 Vector3 ClosestPoint(const Vector3& point, const Segment& segment);
 
-} // namespace KujataEngine
+} // namespace Ravioli

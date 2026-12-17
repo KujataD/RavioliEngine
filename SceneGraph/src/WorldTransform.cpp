@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 Matrix4x4 WorldTransform::ComputeWorldMatrix() const {
 	Matrix4x4 worldMatrix = MakeAffineMatrix(scale_, rotation_, translation_);
@@ -34,4 +34,4 @@ void WorldTransform::CalcRotationOfVelocity(const Vector3& velocity, const Vecto
 	rotation_ += deltaAngle;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -11,7 +11,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// Sceneの剛体を動かして、衝突の検出と通知をし、当たり判定への問い合わせに答えるモジュール。
@@ -63,4 +63,4 @@ private:
 	bool isRaycastTargetsDirty_ = true;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

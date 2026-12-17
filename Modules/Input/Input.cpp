@@ -2,7 +2,7 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 std::vector<std::string> Input::GetProvidedServices() {
 	return { kInputActionsServiceName };
@@ -14,7 +14,7 @@ std::vector<std::string> Input::GetRequiredServices() {
 
 void Input::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	window_ = static_cast<IWindow*>(services.Get(kWindowServiceName));
-	KUJATA_ASSERT(window_ != nullptr);
+	RAVIOLI_ASSERT(window_ != nullptr);
 
 	// 受け取る側がIInputActions*に戻せるように、void*にする前にIInputActions*へ変換する。
 	services.Register(kInputActionsServiceName, static_cast<IInputActions*>(&actions_));
@@ -25,4 +25,4 @@ void Input::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	});
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

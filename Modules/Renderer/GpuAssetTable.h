@@ -9,7 +9,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 1つのメッシュをGPUから読むためのバッファの組。
@@ -53,4 +53,4 @@ private:
 	bool hasWarnedNotUploaded_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// キーボードのキーで、Windowsのキーコードへの変換はInputモジュールが持つ。
@@ -103,4 +103,4 @@ enum class PadStick {
 	Count,
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

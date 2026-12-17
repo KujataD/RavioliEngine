@@ -13,7 +13,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 太い線の一覧1つ分の、CPUから書けるバッファと、シェーダーが読むための棚の名札と、描く設定。
@@ -88,4 +88,4 @@ private:
 	ConstantBuffer constantBuffer_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

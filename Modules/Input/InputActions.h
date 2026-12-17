@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 上下左右の4つのキーで2軸を作る割り当て。
@@ -83,4 +83,4 @@ private:
 	std::set<std::string> warnedMessages_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

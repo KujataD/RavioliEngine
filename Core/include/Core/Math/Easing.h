@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 namespace Easing {
 
@@ -16,4 +16,4 @@ inline float EaseLerp(const float start, const float end, float t, EaseType type
 }
 
 } // namespace Easing
-} // namespace KujataEngine
+} // namespace Ravioli

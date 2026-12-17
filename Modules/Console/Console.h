@@ -8,7 +8,7 @@
 #include <mutex>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// ターミナルを読むスレッドとゲームのスレッドの間で、打たれた行を受け渡す置き場。
@@ -47,4 +47,4 @@ private:
 	std::shared_ptr<ConsoleInputQueue> inputQueue_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

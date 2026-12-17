@@ -6,7 +6,7 @@
 #include <d3d12.h>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 命令書の途中に印を付け、印と印の間にGPUがかけた時間を次のフレームで読むクラス。
@@ -46,4 +46,4 @@ private:
 	bool hasResult_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

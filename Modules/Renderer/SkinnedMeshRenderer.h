@@ -8,7 +8,7 @@
 
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 付いているGameObjectの位置に、骨で動かすメッシュを描くコンポーネント。骨の行列は、Animatorなどが毎フレーム渡す。
@@ -39,4 +39,4 @@ private:
 	std::vector<Matrix4x4> skinMatrices_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

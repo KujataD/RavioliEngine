@@ -5,7 +5,7 @@
 #include <algorithm>
 
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 見た目のばらつきだけに使う乱数で、起動のたびに結果が変わるので、ゲームの判定や動きには使わない。
@@ -42,4 +42,4 @@ private:
 	static std::mt19937_64 randomEngine;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

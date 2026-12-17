@@ -2,7 +2,7 @@
 
 #include "RenderSystem.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 Renderer::Renderer() : system_(std::make_unique<RenderSystem>()) {}
 
@@ -25,4 +25,4 @@ void Renderer::Prepare() {
 	system_->Prepare();
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

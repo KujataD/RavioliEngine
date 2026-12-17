@@ -14,7 +14,7 @@
 #include <vector>
 #include <wrl/client.h>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 動かした粒子の粒を、粒ごとにカメラへ向いた板で足し合わせて描く工程。
@@ -59,4 +59,4 @@ private:
 	ConstantBuffer constantBuffer_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

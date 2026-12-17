@@ -9,7 +9,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // これより古い機能レベルのGPUは使わない。
 static const D3D_FEATURE_LEVEL kMinFeatureLevel = D3D_FEATURE_LEVEL_12_0;
@@ -29,7 +29,7 @@ IDXGIFactory7* GpuDevice::GetFactory() {
 
 void GpuDevice::CreateFactory() {
 	const HRESULT result = CreateDXGIFactory1(IID_PPV_ARGS(&factory_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
 void GpuDevice::CreateDevice() {
@@ -39,7 +39,7 @@ void GpuDevice::CreateDevice() {
 	for (UINT i = 0; factory_->EnumAdapterByGpuPreference(i, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&adapter)) != DXGI_ERROR_NOT_FOUND; i++) {
 		DXGI_ADAPTER_DESC3 description = {};
 		const HRESULT descriptionResult = adapter->GetDesc3(&description);
-		KUJATA_ASSERT(SUCCEEDED(descriptionResult));
+		RAVIOLI_ASSERT(SUCCEEDED(descriptionResult));
 
 		// CPUで動くGPUの代わりは遅いので使わない。
 		if (description.Flags & DXGI_ADAPTER_FLAG3_SOFTWARE) {
@@ -53,7 +53,7 @@ void GpuDevice::CreateDevice() {
 	}
 
 	// 使えるGPUが1つもなかったときは、ここで止まる。
-	KUJATA_ASSERT(device_ != nullptr);
+	RAVIOLI_ASSERT(device_ != nullptr);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -4,7 +4,7 @@
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kAudioServiceName = "Audio";
@@ -61,4 +61,4 @@ public:
 	virtual void SetBusVolume(AudioBus bus, float volume) = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -2,7 +2,7 @@
 
 #include "Core/Assert.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 void ShaderResourceHeap::Initialize(ID3D12Device* device, UINT capacity) {
 	capacity_ = capacity;
@@ -13,13 +13,13 @@ void ShaderResourceHeap::Initialize(ID3D12Device* device, UINT capacity) {
 	description.Flags = D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
 
 	const HRESULT result = device->CreateDescriptorHeap(&description, IID_PPV_ARGS(&heap_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	descriptorSize_ = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 }
 
 UINT ShaderResourceHeap::Allocate() {
-	KUJATA_ASSERT(allocatedCount_ < capacity_);
+	RAVIOLI_ASSERT(allocatedCount_ < capacity_);
 
 	const UINT index = allocatedCount_;
 	allocatedCount_++;
@@ -51,4 +51,4 @@ void ShaderResourceHeap::Bind(ID3D12GraphicsCommandList* list) {
 	list->SetDescriptorHeaps(1, heaps);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

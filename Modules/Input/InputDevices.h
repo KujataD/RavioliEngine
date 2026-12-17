@@ -3,7 +3,7 @@
 #include "Core/Math/Vector2.h"
 #include "Interface/InputCodes.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 1フレーム分の機器の状態を、APIに依存しない形で持つ。
@@ -42,4 +42,4 @@ private:
 	bool hasPreviousMousePosition_ = false;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

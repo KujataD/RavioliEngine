@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <functional>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // ServiceRegistryに登録するときの名前。
 const char* const kWindowServiceName = "Window";
@@ -54,4 +54,4 @@ public:
 	virtual void Close() = 0;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

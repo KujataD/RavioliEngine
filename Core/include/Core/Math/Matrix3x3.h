@@ -2,7 +2,7 @@
 #include "Core/Math/Vector2.h"
 
 
-namespace KujataEngine{
+namespace Ravioli{
 
 class Matrix3x3 {
 public:

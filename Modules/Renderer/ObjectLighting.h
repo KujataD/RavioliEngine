@@ -3,7 +3,7 @@
 #include "Core/Math/Vector3.h"
 #include "RenderQueue.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 光の定数バッファの中身で、Object3D.PS.hlslのLightDataと並びを合わせ、HLSLの16バイトの区切りに合うように詰め物を入れる。
@@ -23,4 +23,4 @@ static_assert(sizeof(LightData) == 48, "LightDataの大きさが変わったらO
 /// </summary>
 LightData MakeLightData(const RenderQueue& renderQueue);
 
-} // namespace KujataEngine
+} // namespace Ravioli

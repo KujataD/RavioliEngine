@@ -2,7 +2,7 @@
 
 #include <fstream>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 1行をセルに分ける。"で囲んだセルの中のコンマは区切りにせず、""は"1文字にする。
@@ -49,4 +49,4 @@ bool LoadCsvFile(const std::filesystem::path& filePath, std::vector<std::vector<
 	return true;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

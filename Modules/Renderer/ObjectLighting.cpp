@@ -1,6 +1,6 @@
 #include "ObjectLighting.h"
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // 光が当たらない面にも足す明るさ。
 static const Vector3 kAmbientColor = {0.3f, 0.3f, 0.3f};
@@ -18,4 +18,4 @@ LightData MakeLightData(const RenderQueue& renderQueue) {
 	return lightData;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

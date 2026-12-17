@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 Vector3 ClosestPoint(const Vector3& point, const Segment& segment) {
 	Vector3 a = point - segment.origin;
@@ -13,4 +13,4 @@ Vector3 ClosestPoint(const Vector3& point, const Segment& segment) {
 	return cp;
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

@@ -12,7 +12,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // Skinned3D.VS.hlslのTransformDataと並びを合わせ、HLSLの16バイトの区切りに合うように詰め物を入れる。
 struct SkinnedTransformData {
@@ -219,14 +219,14 @@ void SkinnedPass::CreatePipelineState(IGpu* gpu, IDxcBlob* vertexShader, IDxcBlo
 	description.SampleDesc.Count = 1;
 
 	const HRESULT result = gpu->GetDevice()->CreateGraphicsPipelineState(&description, IID_PPV_ARGS(&pipelineState_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 }
 
 void SkinnedPass::CreateBoneBuffer(ID3D12Device* device) {
 	// 毎フレーム書き込むので、CPUから書けるバッファを開いたままにする。同じバッファを上書きするので、名札は1回作ればよい。
 	boneBuffer_ = CreateUploadBuffer(device, sizeof(Matrix4x4) * kMaxBoneCount);
 	const HRESULT result = boneBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&bones_));
-	KUJATA_ASSERT(SUCCEEDED(result));
+	RAVIOLI_ASSERT(SUCCEEDED(result));
 
 	// Skinned3D.VS.hlslのStructuredBuffer<float4x4>として読むための名札を、棚に置く。
 	D3D12_SHADER_RESOURCE_VIEW_DESC viewDescription = {};
@@ -242,4 +242,4 @@ void SkinnedPass::CreateBoneBuffer(ID3D12Device* device) {
 	bonesGpuHandle_ = shaderResourceHeap_->GetGpuHandle(heapIndex);
 }
 
-} // namespace KujataEngine
+} // namespace Ravioli

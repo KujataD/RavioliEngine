@@ -8,7 +8,7 @@
 #include <utility>
 #include <vector>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 // Scene.hをincludeするとお互いを読み合ってしまうので、クラスの名前だけを伝える。
 class Scene;
@@ -102,4 +102,4 @@ private:
 	std::vector<std::unique_ptr<Component>> components_;
 };
 
-} // namespace KujataEngine
+} // namespace Ravioli

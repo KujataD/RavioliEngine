@@ -5,7 +5,7 @@
 
 #include <cstdint>
 
-namespace KujataEngine {
+namespace Ravioli {
 
 /// <summary>
 /// 中心が原点の球の表面に、面積あたりの数が同じになるように集まる先を置いた形を作る。
@@ -27,4 +27,4 @@ ParticleShape CreateBoxParticleShape(uint32_t pointCount, const Vector3& size, c
 /// </summary>
 ParticleShape CreateMeshSurfaceParticleShape(const MeshData& mesh, const ImageData& image, uint32_t pointCount);
 
-} // namespace KujataEngine
+} // namespace Ravioli

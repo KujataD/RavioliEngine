@@ -5,6 +5,7 @@
 *.VC.db
 *.VC.opendb
 ipch/
+*.aps
 
 # ビルドの生成物
 build/

@@ -1,6 +1,10 @@
-﻿#include "Application.h"
+#include "Application.h"
 
 using namespace Ravioli;
+
+// シーンを切り替えるときの名前。
+static const char* const kStartupLogoSceneName = "StartupLogo";
+static const char* const kDemoSceneName = "Demo";
 
 Application::Application() : window_(kWindowTitle, kWindowWidth, kWindowHeight) {
 	// ほかのモジュールより先に、今のフレームの秒数を測る。
@@ -43,5 +47,19 @@ void Application::BuildScene(ServiceRegistry& services) {
 	IParticleRenderer* particleRenderer = static_cast<IParticleRenderer*>(services.Get(kParticleRendererServiceName));
 
 	demoScene_ = std::make_unique<DemoScene>(sceneRunner_.GetScene(), assets, inputActions, time, consoleCommands, lineRenderer, particleRenderer);
-	demoScene_->Build();
+
+	startupLogo_ = std::make_unique<StartupLogo>(assets, inputActions);
+
+	ISceneSwitcher* sceneSwitcher = &sceneRunner_;
+	sceneSwitcher->AddScene(kDemoSceneName, [this](Scene*) { demoScene_->Build(); });
+	sceneSwitcher->AddScene(kStartupLogoSceneName, [this, sceneSwitcher](Scene* scene) {
+		startupLogo_->Build(scene, [sceneSwitcher]() { sceneSwitcher->ChangeScene(kDemoSceneName); });
+	});
+
+	// 開発中は毎回ロゴを待たないように、配布するReleaseだけロゴから始める。
+#ifdef NDEBUG
+	sceneSwitcher->ChangeScene(kStartupLogoSceneName);
+#else
+	sceneSwitcher->ChangeScene(kDemoSceneName);
+#endif
 }

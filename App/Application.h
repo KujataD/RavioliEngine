@@ -15,13 +15,14 @@
 #include "Physics/Physics.h"
 #include "Renderer/Renderer.h"
 #include "SceneRunner/SceneRunner.h"
+#include "StartupLogo.h"
 #include "Time/Time.h"
 #include "Window/Window.h"
 
 #include <memory>
 
 /// <summary>
-/// エンジンのモジュールを並べてつなぎ、起動の後にデモのシーンを組んで、ウィンドウが閉じるまで動かす。
+/// エンジンのモジュールを並べてつなぎ、デモのシーンを動かしてウィンドウが閉じるまで動かす。
 /// </summary>
 class Application {
 public:
@@ -39,7 +40,7 @@ private:
 	static constexpr int kWindowHeight = 720;
 
 	/// <summary>
-	/// Assetなどの起動が終わった後に呼ばれ、シーンを組む。
+	/// Assetなどの起動が終わった後に呼ばれ、シーンを登録して最初のシーンを選ぶ。
 	/// </summary>
 	void BuildScene(Ravioli::ServiceRegistry& services);
 
@@ -61,5 +62,6 @@ private:
 	Ravioli::Physics physics_;
 	Ravioli::Console console_;
 
+	std::unique_ptr<StartupLogo> startupLogo_;
 	std::unique_ptr<DemoScene> demoScene_;
 };

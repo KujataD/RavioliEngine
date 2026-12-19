@@ -2,10 +2,12 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="DemoScene.cpp" />
+    <ClCompile Include="StartupLogo.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DemoScene.h" />
+    <ClInclude Include="StartupLogo.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="App.rc" />

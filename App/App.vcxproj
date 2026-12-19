@@ -88,6 +88,7 @@ xcopy /E /I /Y "$(ProjectDir)Data" "$(TargetDir)Data\Game"</Command>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DemoScene.cpp" />
+    <ClCompile Include="StartupLogo.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
@@ -96,6 +97,7 @@ xcopy /E /I /Y "$(ProjectDir)Data" "$(TargetDir)Data\Game"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DemoScene.h" />
+    <ClInclude Include="StartupLogo.h" />
     <ClInclude Include="Application.h" />
     <ClInclude Include="Ravioli.h" />
     <ClInclude Include="pch.h" />

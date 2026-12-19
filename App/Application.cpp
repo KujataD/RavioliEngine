@@ -39,16 +39,8 @@ void Application::Run() {
 }
 
 void Application::BuildScene(ServiceRegistry& services) {
-	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
-	IInputActions* inputActions = static_cast<IInputActions*>(services.Get(kInputActionsServiceName));
-	ITime* time = static_cast<ITime*>(services.Get(kTimeServiceName));
-	IConsoleCommands* consoleCommands = static_cast<IConsoleCommands*>(services.Get(kConsoleCommandsServiceName));
-	ILineRenderer* lineRenderer = static_cast<ILineRenderer*>(services.Get(kLineRendererServiceName));
-	IParticleRenderer* particleRenderer = static_cast<IParticleRenderer*>(services.Get(kParticleRendererServiceName));
-
-	demoScene_ = std::make_unique<DemoScene>(sceneRunner_.GetScene(), assets, inputActions, time, consoleCommands, lineRenderer, particleRenderer);
-
-	startupLogo_ = std::make_unique<StartupLogo>(assets, inputActions);
+	demoScene_ = std::make_unique<DemoScene>(sceneRunner_.GetScene(), &services);
+	startupLogo_ = std::make_unique<StartupLogo>(services.Get<IAssetLibrary>(), services.Get<IInputActions>());
 
 	ISceneSwitcher* sceneSwitcher = &sceneRunner_;
 	sceneSwitcher->AddScene(kDemoSceneName, [this](Scene*) { demoScene_->Build(); });
@@ -57,9 +49,9 @@ void Application::BuildScene(ServiceRegistry& services) {
 	});
 
 	// 開発中は毎回ロゴを待たないように、配布するReleaseだけロゴから始める。
-#ifdef NDEBUG
+	#ifdef NDEBUG
 	sceneSwitcher->ChangeScene(kStartupLogoSceneName);
-#else
+	#else
 	sceneSwitcher->ChangeScene(kDemoSceneName);
-#endif
+	#endif
 }

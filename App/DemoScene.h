@@ -13,7 +13,7 @@ class Camera;
 /// </summary>
 class DemoScene {
 public:
-	DemoScene(Ravioli::Scene* scene, Ravioli::IAssetLibrary* assets, Ravioli::IInputActions* inputActions, Ravioli::ITime* time, Ravioli::IConsoleCommands* consoleCommands, Ravioli::ILineRenderer* lineRenderer, Ravioli::IParticleRenderer* particleRenderer);
+	DemoScene(Ravioli::Scene* scene, Ravioli::ServiceRegistry* service);
 
 	/// <summary>
 	/// シーンの物を置き、アクションとコマンドを登録する。
@@ -28,11 +28,11 @@ public:
 	float floorThickness = 0.2f;
 
 	// 線の描画を確かめる箱の位置で、目の正面の少し先に置く。
-	Ravioli::Vector3 lineCheckBoxPosition = {0.0f, 0.5f, 6.0f};
+	Ravioli::Vector3 lineCheckBoxPosition = { 0.0f, 0.5f, 6.0f };
 
 	// 粒子の描画を確かめる球と円環の位置で、線の箱の両脇の奥に置く。
-	Ravioli::Vector3 particleSpherePosition = {-4.0f, 1.2f, 8.0f};
-	Ravioli::Vector3 particleTorusPosition = {4.0f, 1.2f, 8.0f};
+	Ravioli::Vector3 particleSpherePosition = { -4.0f, 1.2f, 8.0f };
+	Ravioli::Vector3 particleTorusPosition = { 4.0f, 1.2f, 8.0f };
 
 	// 粒子1つの粒の数で、重なって明るくなりすぎないように明るさと組で決める。
 	uint32_t particlePointCount = 20000;

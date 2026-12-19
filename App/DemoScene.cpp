@@ -159,14 +159,14 @@ private:
 	Camera* camera_;
 };
 
-DemoScene::DemoScene(Scene* scene, IAssetLibrary* assets, IInputActions* inputActions, ITime* time, IConsoleCommands* consoleCommands, ILineRenderer* lineRenderer, IParticleRenderer* particleRenderer) {
+DemoScene::DemoScene(Scene* scene, ServiceRegistry* service) {
 	scene_ = scene;
-	assets_ = assets;
-	inputActions_ = inputActions;
-	time_ = time;
-	consoleCommands_ = consoleCommands;
-	lineRenderer_ = lineRenderer;
-	particleRenderer_ = particleRenderer;
+	assets_ = service->Get<IAssetLibrary>();
+	inputActions_ = service->Get<IInputActions>();
+	time_ = service->Get<ITime>();
+	consoleCommands_ = service->Get<IConsoleCommands>();
+	lineRenderer_ = service->Get<ILineRenderer>();
+	particleRenderer_ = service->Get<IParticleRenderer>();
 }
 
 void DemoScene::Build() {

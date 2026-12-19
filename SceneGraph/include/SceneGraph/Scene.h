@@ -9,9 +9,6 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kSceneServiceName = "Scene";
-
 /// <summary>
 /// GameObjectを集めて持ち、作った順に動かす入れ物。
 /// </summary>

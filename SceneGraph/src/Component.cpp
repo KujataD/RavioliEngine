@@ -12,12 +12,12 @@ Scene* Component::GetScene() const {
 	return owner_->GetScene();
 }
 
-void* Component::FindService(const char* name) const {
+void* Component::FindService(std::type_index type) const {
 	ServiceRegistry* services = GetScene()->GetServices();
 	RAVIOLI_ASSERT(services != nullptr);
 
 	// 見つからないのは、そのモジュールをModuleHubに入れ忘れたとき。
-	void* service = services->Get(name);
+	void* service = services->Get(type);
 	RAVIOLI_ASSERT(service != nullptr);
 	return service;
 }

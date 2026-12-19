@@ -18,22 +18,22 @@ ParticleRendering::ParticleRendering() : shapes_(std::make_unique<ParticleShapeT
 // unique_ptrが中身を消すには中身が見えている必要があるので、ここで定義する。
 ParticleRendering::~ParticleRendering() = default;
 
-std::vector<std::string> ParticleRendering::GetProvidedServices() {
-	return { kParticleRendererServiceName };
+std::vector<std::type_index> ParticleRendering::GetProvidedServices() {
+	return { typeid(IParticleRenderer) };
 }
 
-std::vector<std::string> ParticleRendering::GetRequiredServices() {
-	return { kRenderPassesServiceName, kGpuServiceName, kAssetLibraryServiceName };
+std::vector<std::type_index> ParticleRendering::GetRequiredServices() {
+	return { typeid(IRenderPasses), typeid(IGpu), typeid(IAssetLibrary) };
 }
 
 void ParticleRendering::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	IRenderPasses* renderPasses = static_cast<IRenderPasses*>(services.Get(kRenderPassesServiceName));
+	IRenderPasses* renderPasses = services.Get<IRenderPasses>();
 	RAVIOLI_ASSERT(renderPasses != nullptr);
 
-	IGpu* gpu = static_cast<IGpu*>(services.Get(kGpuServiceName));
+	IGpu* gpu = services.Get<IGpu>();
 	RAVIOLI_ASSERT(gpu != nullptr);
 
-	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
+	IAssetLibrary* assets = services.Get<IAssetLibrary>();
 	RAVIOLI_ASSERT(assets != nullptr);
 
 	ShaderResourceHeap* shaderResourceHeap = renderPasses->GetShaderResourceHeap();
@@ -46,8 +46,7 @@ void ParticleRendering::Startup(ServiceRegistry& services, FrameLoop& frameLoop)
 	renderPasses->AddPass(simulationPass_.get(), RenderStage::Additive, 0);
 	renderPasses->AddPass(drawPass_.get(), RenderStage::Additive, 1);
 
-	// 受け取る側がIParticleRenderer*に戻せるように、void*にする前にIParticleRenderer*へ変換する。
-	services.Register(kParticleRendererServiceName, static_cast<IParticleRenderer*>(this));
+	services.Register<IParticleRenderer>(this);
 
 	// Rendererより後に起動するので、同じ段階ではRendererの描画の後に呼ばれる。
 	// 描いた後に空にするので、カメラがなく描かなかったフレームでも依頼が溜まらない。

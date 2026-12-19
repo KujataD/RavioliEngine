@@ -7,17 +7,11 @@ namespace Ravioli {
 
 class Scene;
 
-// ServiceRegistryに登録するときの名前。
-const char* const kSceneSwitcherServiceName = "SceneSwitcher";
-
 /// <summary>
 /// タイトルやゲームなどのシーンを名前で登録し、切り替えるための窓口。
 /// </summary>
 class ISceneSwitcher {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kSceneSwitcherServiceName;
-
 	virtual ~ISceneSwitcher() = default;
 
 	/// <summary>

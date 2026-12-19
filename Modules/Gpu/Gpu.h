@@ -15,8 +15,8 @@ namespace Ravioli {
 /// </summary>
 class Gpu : public IModule, public IGpu {
 public:
-	std::vector<std::string> GetProvidedServices() override;
-	std::vector<std::string> GetRequiredServices() override;
+	std::vector<std::type_index> GetProvidedServices() override;
+	std::vector<std::type_index> GetRequiredServices() override;
 
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 	void Shutdown() override;

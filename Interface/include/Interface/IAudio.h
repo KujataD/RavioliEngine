@@ -6,9 +6,6 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kAudioServiceName = "Audio";
-
 /// <summary>
 /// 鳴らした1回分を指す番号で、0番は鳴っていないことを表す。
 /// </summary>
@@ -30,9 +27,6 @@ enum class AudioBus {
 /// </summary>
 class IAudio {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kAudioServiceName;
-
 	virtual ~IAudio() = default;
 
 	/// <summary>

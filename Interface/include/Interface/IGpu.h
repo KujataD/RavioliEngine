@@ -12,17 +12,11 @@ struct D3D12_CPU_DESCRIPTOR_HANDLE;
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kGpuServiceName = "Gpu";
-
 /// <summary>
 /// GPUを他のモジュールから使うための窓口。
 /// </summary>
 class IGpu {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kGpuServiceName;
-
 	virtual ~IGpu() = default;
 
 	/// <summary>

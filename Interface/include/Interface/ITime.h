@@ -2,17 +2,11 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kTimeServiceName = "Time";
-
 /// <summary>
 /// ゲームが前のフレームからの時間を読むための窓口。
 /// </summary>
 class ITime {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kTimeServiceName;
-
 	virtual ~ITime() = default;
 
 	/// <summary>

@@ -10,17 +10,11 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kAssetLibraryServiceName = "AssetLibrary";
-
 /// <summary>
 /// ファイルから読んだデータをハンドルで受け渡すための窓口。
 /// </summary>
 class IAssetLibrary {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kAssetLibraryServiceName;
-
 	virtual ~IAssetLibrary() = default;
 
 	/// <summary>

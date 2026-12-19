@@ -12,21 +12,21 @@ namespace Ravioli {
 // テクスチャの棚に置ける数。
 static const UINT kShaderResourceHeapCapacity = 4096;
 
-std::vector<std::string> RenderSystem::GetProvidedServices() { return {kRenderPassesServiceName}; }
+std::vector<std::type_index> RenderSystem::GetProvidedServices() { return {typeid(IRenderPasses)}; }
 
-std::vector<std::string> RenderSystem::GetRequiredServices() { return {kGpuServiceName, kSceneServiceName, kAssetLibraryServiceName, kTimeServiceName}; }
+std::vector<std::type_index> RenderSystem::GetRequiredServices() { return {typeid(IGpu), typeid(Scene), typeid(IAssetLibrary), typeid(ITime)}; }
 
 void RenderSystem::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	gpu_ = static_cast<IGpu*>(services.Get(kGpuServiceName));
+	gpu_ = services.Get<IGpu>();
 	RAVIOLI_ASSERT(gpu_ != nullptr);
 
-	scene_ = static_cast<Scene*>(services.Get(kSceneServiceName));
+	scene_ = services.Get<Scene>();
 	RAVIOLI_ASSERT(scene_ != nullptr);
 
-	assets_ = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
+	assets_ = services.Get<IAssetLibrary>();
 	RAVIOLI_ASSERT(assets_ != nullptr);
 
-	time_ = static_cast<ITime*>(services.Get(kTimeServiceName));
+	time_ = services.Get<ITime>();
 	RAVIOLI_ASSERT(time_ != nullptr);
 
 	shaderCompiler_.Initialize();
@@ -34,7 +34,7 @@ void RenderSystem::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 
 	// 工程のモジュールが起動のときに登録できるように、登録口を先に出す。
 	passList_.Initialize(&shaderCompiler_, &shaderResourceHeap_);
-	services.Register(kRenderPassesServiceName, static_cast<IRenderPasses*>(&passList_));
+	services.Register<IRenderPasses>(&passList_);
 
 	// シェーダーは、エンジン既定のリソースのフォルダの Shaders に置く。
 	const std::filesystem::path resourcesDirectory = assets_->GetEngineResourcesDirectory();

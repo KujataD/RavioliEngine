@@ -6,9 +6,6 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kPhysicsQueryServiceName = "PhysicsQuery";
-
 /// <summary>
 /// 線が当たった所の情報。
 /// </summary>
@@ -25,9 +22,6 @@ struct RaycastHit {
 /// </summary>
 class IPhysicsQuery {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kPhysicsQueryServiceName;
-
 	virtual ~IPhysicsQuery() = default;
 
 	/// <summary>

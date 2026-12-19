@@ -20,8 +20,8 @@ namespace Ravioli {
 /// </summary>
 class RenderSystem {
 public:
-	std::vector<std::string> GetProvidedServices();
-	std::vector<std::string> GetRequiredServices();
+	std::vector<std::type_index> GetProvidedServices();
+	std::vector<std::type_index> GetRequiredServices();
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop);
 	void Prepare();
 

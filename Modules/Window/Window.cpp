@@ -47,8 +47,8 @@ Window::Window(const wchar_t* title, int clientWidth, int clientHeight) {
 	clientHeight_ = clientHeight;
 }
 
-std::vector<std::string> Window::GetProvidedServices() {
-	return { kWindowServiceName };
+std::vector<std::type_index> Window::GetProvidedServices() {
+	return { typeid(IWindow) };
 }
 
 void Window::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
@@ -92,8 +92,7 @@ void Window::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 
 	ShowWindow(hwnd, SW_SHOW);
 
-	// 受け取る側がIWindow*に戻せるように、void*にする前にIWindow*へ変換する。
-	services.Register(kWindowServiceName, static_cast<IWindow*>(this));
+	services.Register<IWindow>(this);
 
 	frameLoop.Register(kBeginFrame, [this]() {
 		ProcessMessages();

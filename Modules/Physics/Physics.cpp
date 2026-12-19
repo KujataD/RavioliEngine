@@ -15,23 +15,22 @@ static const float kFixedDeltaTime = 1.0f / 60.0f;
 // 処理が詰まった後に追いつこうとして、さらに遅くなるのを防ぐ上限で、単位は秒。
 static const float kMaxAccumulatedTime = kFixedDeltaTime * 5.0f;
 
-std::vector<std::string> Physics::GetProvidedServices() {
-	return { kPhysicsQueryServiceName };
+std::vector<std::type_index> Physics::GetProvidedServices() {
+	return { typeid(IPhysicsQuery) };
 }
 
-std::vector<std::string> Physics::GetRequiredServices() {
-	return { kSceneServiceName, kTimeServiceName };
+std::vector<std::type_index> Physics::GetRequiredServices() {
+	return { typeid(Scene), typeid(ITime) };
 }
 
 void Physics::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	scene_ = static_cast<Scene*>(services.Get(kSceneServiceName));
+	scene_ = services.Get<Scene>();
 	RAVIOLI_ASSERT(scene_ != nullptr);
 
-	time_ = static_cast<ITime*>(services.Get(kTimeServiceName));
+	time_ = services.Get<ITime>();
 	RAVIOLI_ASSERT(time_ != nullptr);
 
-	// 受け取る側がIPhysicsQuery*に戻せるように、void*にする前にIPhysicsQuery*へ変換する。
-	services.Register(kPhysicsQueryServiceName, static_cast<IPhysicsQuery*>(this));
+	services.Register<IPhysicsQuery>(this);
 
 	// 消える物と触れていた相手にExitを送り、消えた物を指したままにしない。
 	scene_->AddDestroyListener([this](GameObject* gameObject) {

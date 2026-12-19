@@ -24,29 +24,28 @@ LineRendering::LineRendering() : pass_(std::make_unique<LinePass>()) {}
 // unique_ptrがLinePassを消すには中身が見えている必要があるので、ここで定義する。
 LineRendering::~LineRendering() = default;
 
-std::vector<std::string> LineRendering::GetProvidedServices() {
-	return { kLineRendererServiceName };
+std::vector<std::type_index> LineRendering::GetProvidedServices() {
+	return { typeid(ILineRenderer) };
 }
 
-std::vector<std::string> LineRendering::GetRequiredServices() {
-	return { kRenderPassesServiceName, kGpuServiceName, kAssetLibraryServiceName };
+std::vector<std::type_index> LineRendering::GetRequiredServices() {
+	return { typeid(IRenderPasses), typeid(IGpu), typeid(IAssetLibrary) };
 }
 
 void LineRendering::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	IRenderPasses* renderPasses = static_cast<IRenderPasses*>(services.Get(kRenderPassesServiceName));
+	IRenderPasses* renderPasses = services.Get<IRenderPasses>();
 	RAVIOLI_ASSERT(renderPasses != nullptr);
 
-	IGpu* gpu = static_cast<IGpu*>(services.Get(kGpuServiceName));
+	IGpu* gpu = services.Get<IGpu>();
 	RAVIOLI_ASSERT(gpu != nullptr);
 
-	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
+	IAssetLibrary* assets = services.Get<IAssetLibrary>();
 	RAVIOLI_ASSERT(assets != nullptr);
 
 	pass_->Initialize(gpu, renderPasses, assets->GetEngineResourcesDirectory(), &batches_);
 	renderPasses->AddPass(pass_.get(), RenderStage::Debug, 0);
 
-	// 受け取る側がILineRenderer*に戻せるように、void*にする前にILineRenderer*へ変換する。
-	services.Register(kLineRendererServiceName, static_cast<ILineRenderer*>(this));
+	services.Register<ILineRenderer>(this);
 
 	// Rendererより後に起動するので、同じ段階ではRendererの描画の後に呼ばれる。
 	// 描いた後に空にするので、描画より後に頼んだ線は次のフレームに描かれ、カメラがなく描かなかったフレームでも溜まらない。

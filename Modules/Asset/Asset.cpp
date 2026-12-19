@@ -26,8 +26,8 @@ static std::filesystem::path GetAssetDataDirectory() {
 	return repositoryRoot / L"App" / L"Data";
 }
 
-std::vector<std::string> Asset::GetProvidedServices() {
-	return { kAssetLibraryServiceName };
+std::vector<std::type_index> Asset::GetProvidedServices() {
+	return { typeid(IAssetLibrary) };
 }
 
 void Asset::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
@@ -48,8 +48,7 @@ void Asset::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	library_.AddSoundLoader(L".wav", &wavSoundLoader_);
 	library_.AddSoundLoader(L".mp3", &mediaFoundationSoundLoader_);
 
-	// 受け取る側がIAssetLibrary*に戻せるように、void*にする前にIAssetLibrary*へ変換する。
-	services.Register(kAssetLibraryServiceName, static_cast<IAssetLibrary*>(&library_));
+	services.Register<IAssetLibrary>(&library_);
 }
 
 void Asset::Shutdown() {

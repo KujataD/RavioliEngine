@@ -8,9 +8,6 @@ namespace Ravioli {
 class ShaderCompiler;
 class ShaderResourceHeap;
 
-// ServiceRegistryに登録するときの名前。
-const char* const kRenderPassesServiceName = "RenderPasses";
-
 /// <summary>
 /// 工程を描く順番の大きなくくりで、上から順に描く。
 /// </summary>

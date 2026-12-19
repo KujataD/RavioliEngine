@@ -7,16 +7,16 @@ namespace Ravioli {
 // 背景を塗る色で、RGBAを0から1で表す。
 static const float kClearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 
-std::vector<std::string> Gpu::GetProvidedServices() {
-	return { kGpuServiceName };
+std::vector<std::type_index> Gpu::GetProvidedServices() {
+	return { typeid(IGpu) };
 }
 
-std::vector<std::string> Gpu::GetRequiredServices() {
-	return { kWindowServiceName };
+std::vector<std::type_index> Gpu::GetRequiredServices() {
+	return { typeid(IWindow) };
 }
 
 void Gpu::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	IWindow* window = static_cast<IWindow*>(services.Get(kWindowServiceName));
+	IWindow* window = services.Get<IWindow>();
 	RAVIOLI_ASSERT(window != nullptr);
 	window_ = window;
 
@@ -29,8 +29,7 @@ void Gpu::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 
 	debugMessages_.AttachToDevice(device_.GetDevice());
 
-	// 受け取る側がIGpu*に戻せるように、void*にする前にIGpu*へ変換する。
-	services.Register(kGpuServiceName, static_cast<IGpu*>(this));
+	services.Register<IGpu>(this);
 
 	frameLoop.Register(kBeginFrame, [this]() {
 		BeginFrame();

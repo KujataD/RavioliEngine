@@ -6,9 +6,6 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kEffectsServiceName = "Effects";
-
 /// <summary>
 /// 演出に使う画像で、白い形を色で染める。sparkは縦に長い筋の画像。
 /// </summary>
@@ -56,9 +53,6 @@ struct EffectParticle {
 /// </summary>
 class IEffects {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kEffectsServiceName;
-
 	virtual ~IEffects() = default;
 
 	/// <summary>

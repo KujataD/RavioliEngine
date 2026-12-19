@@ -4,20 +4,19 @@
 
 namespace Ravioli {
 
-std::vector<std::string> Input::GetProvidedServices() {
-	return { kInputActionsServiceName };
+std::vector<std::type_index> Input::GetProvidedServices() {
+	return { typeid(IInputActions) };
 }
 
-std::vector<std::string> Input::GetRequiredServices() {
-	return { kWindowServiceName };
+std::vector<std::type_index> Input::GetRequiredServices() {
+	return { typeid(IWindow) };
 }
 
 void Input::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	window_ = static_cast<IWindow*>(services.Get(kWindowServiceName));
+	window_ = services.Get<IWindow>();
 	RAVIOLI_ASSERT(window_ != nullptr);
 
-	// 受け取る側がIInputActions*に戻せるように、void*にする前にIInputActions*へ変換する。
-	services.Register(kInputActionsServiceName, static_cast<IInputActions*>(&actions_));
+	services.Register<IInputActions>(&actions_);
 
 	// Windowより後に起動するので、同じ段階でもメッセージを処理した後の状態を読める。
 	frameLoop.Register(kBeginFrame, [this]() {

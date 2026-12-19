@@ -15,7 +15,7 @@ namespace Ravioli {
 /// </summary>
 class ImGuiModule : public IModule {
 public:
-	std::vector<std::string> GetRequiredServices() override;
+	std::vector<std::type_index> GetRequiredServices() override;
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 	void Shutdown() override;
 

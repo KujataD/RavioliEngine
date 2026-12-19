@@ -4,13 +4,13 @@
 
 namespace Ravioli {
 
-std::vector<std::string> SceneRunner::GetProvidedServices() {
-	return { kSceneServiceName, kSceneSwitcherServiceName };
+std::vector<std::type_index> SceneRunner::GetProvidedServices() {
+	return { typeid(Scene), typeid(ISceneSwitcher) };
 }
 
 void SceneRunner::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	services.Register(kSceneServiceName, &scene_);
-	services.Register(kSceneSwitcherServiceName, static_cast<ISceneSwitcher*>(this));
+	services.Register<Scene>(&scene_);
+	services.Register<ISceneSwitcher>(this);
 
 	// Componentが自分でサービスを受け取れるように、登録簿を渡す。
 	scene_.SetServices(&services);

@@ -54,8 +54,8 @@ public:
 	Effects();
 	~Effects() override;
 
-	std::vector<std::string> GetProvidedServices() override;
-	std::vector<std::string> GetRequiredServices() override;
+	std::vector<std::type_index> GetProvidedServices() override;
+	std::vector<std::type_index> GetRequiredServices() override;
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 
 	void SetExplosionImages(const ExplosionImages& images) override;

@@ -5,17 +5,11 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kConsoleCommandsServiceName = "ConsoleCommands";
-
 /// <summary>
 /// ターミナルで打った名前で処理を呼べるように、コマンドを登録するための窓口。
 /// </summary>
 class IConsoleCommands {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kConsoleCommandsServiceName;
-
 	virtual ~IConsoleCommands() = default;
 
 	/// <summary>

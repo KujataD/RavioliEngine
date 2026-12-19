@@ -7,17 +7,11 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kInputActionsServiceName = "InputActions";
-
 /// <summary>
 /// ゲームが操作をアクションの名前で読むための窓口で、どの機器から来たかは見せない。
 /// </summary>
 class IInputActions {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kInputActionsServiceName;
-
 	virtual ~IInputActions() = default;
 
 	// アクションの登録は準備の段階で行う。

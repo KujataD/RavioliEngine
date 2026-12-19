@@ -15,7 +15,7 @@ namespace Ravioli {
 /// </summary>
 class Asset : public IModule {
 public:
-	std::vector<std::string> GetProvidedServices() override;
+	std::vector<std::type_index> GetProvidedServices() override;
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 	void Shutdown() override;
 

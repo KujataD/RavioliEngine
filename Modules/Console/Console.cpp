@@ -41,8 +41,8 @@ static void ReadLinesIntoQueue(std::shared_ptr<ConsoleInputQueue> inputQueue) {
 	}
 }
 
-std::vector<std::string> Console::GetProvidedServices() {
-	return { kConsoleCommandsServiceName };
+std::vector<std::type_index> Console::GetProvidedServices() {
+	return { typeid(IConsoleCommands) };
 }
 
 void Console::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
@@ -54,8 +54,7 @@ void Console::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	// 終了のときも読み取りが戻るのを待てないので、切り離して待たずに終われるようにする。
 	readerThread.detach();
 
-	// 受け取る側がIConsoleCommands*に戻せるように、void*にする前にIConsoleCommands*へ変換する。
-	services.Register(kConsoleCommandsServiceName, static_cast<IConsoleCommands*>(this));
+	services.Register<IConsoleCommands>(this);
 
 	// コマンドの処理がゲームの更新の途中に割り込まないように、フレームの頭で実行する。
 	frameLoop.Register(kBeginFrame, [this]() {

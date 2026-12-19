@@ -3,7 +3,7 @@
 #include "Core/FrameLoop.h"
 #include "Core/ServiceRegistry.h"
 
-#include <string>
+#include <typeindex>
 #include <vector>
 
 namespace Ravioli {
@@ -16,16 +16,16 @@ public:
 	virtual ~IModule() = default;
 
 	/// <summary>
-	/// Startupで登録するサービスの名前を返す。
+	/// Startupで登録するサービスの窓口の型を返す。
 	/// </summary>
-	virtual std::vector<std::string> GetProvidedServices() {
+	virtual std::vector<std::type_index> GetProvidedServices() {
 		return {};
 	}
 
 	/// <summary>
-	/// Startupで受け取るサービスの名前を返し、ModuleHubはこれを見て起動の順番を決める。
+	/// Startupで受け取るサービスの窓口の型を返し、ModuleHubはこれを見て起動の順番を決める。
 	/// </summary>
-	virtual std::vector<std::string> GetRequiredServices() {
+	virtual std::vector<std::type_index> GetRequiredServices() {
 		return {};
 	}
 

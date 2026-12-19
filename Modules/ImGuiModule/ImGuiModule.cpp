@@ -47,16 +47,16 @@ static void FreeImGuiDescriptor(ImGui_ImplDX12_InitInfo* info, D3D12_CPU_DESCRIP
 
 #endif // USE_IMGUI
 
-std::vector<std::string> ImGuiModule::GetRequiredServices() {
-	return { kGpuServiceName, kWindowServiceName };
+std::vector<std::type_index> ImGuiModule::GetRequiredServices() {
+	return { typeid(IGpu), typeid(IWindow) };
 }
 
 void ImGuiModule::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 #ifdef USE_IMGUI
-	gpu_ = static_cast<IGpu*>(services.Get(kGpuServiceName));
+	gpu_ = services.Get<IGpu>();
 	RAVIOLI_ASSERT(gpu_ != nullptr);
 
-	IWindow* window = static_cast<IWindow*>(services.Get(kWindowServiceName));
+	IWindow* window = services.Get<IWindow>();
 	RAVIOLI_ASSERT(window != nullptr);
 
 	CreateDescriptorHeap();

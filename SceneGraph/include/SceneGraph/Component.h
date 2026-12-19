@@ -1,5 +1,7 @@
 #pragma once
 
+#include <typeindex>
+
 namespace Ravioli {
 
 // GameObject.hをincludeするとお互いを読み合ってしまうので、クラスの名前だけを伝える。
@@ -70,15 +72,15 @@ public:
 	/// ITimeなどのサービスを型で受け取り、GameObjectに付いた後のStartから使える。
 	/// </summary>
 	template<typename T> T* GetService() const {
-		// 登録する側がT*にしてから渡しているので、そのままT*に戻せる。
-		return static_cast<T*>(FindService(T::kServiceName));
+		// 登録簿にはT*になってから入っているので、そのままT*に戻せる。
+		return static_cast<T*>(FindService(typeid(T)));
 	}
 
 private:
 	/// <summary>
-	/// 自分がいるSceneの登録簿から、名前でサービスを探す。
+	/// 自分がいるSceneの登録簿から、窓口の型でサービスを探す。
 	/// </summary>
-	void* FindService(const char* name) const;
+	void* FindService(std::type_index type) const;
 
 	GameObject* owner_ = nullptr;
 	bool isEnabled_ = true;

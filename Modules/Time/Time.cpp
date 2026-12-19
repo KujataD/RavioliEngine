@@ -14,16 +14,15 @@ static double SecondsBetween(std::chrono::steady_clock::time_point begin, std::c
 	return std::chrono::duration<double>(end - begin).count();
 }
 
-std::vector<std::string> Time::GetProvidedServices() {
-	return { kTimeServiceName };
+std::vector<std::type_index> Time::GetProvidedServices() {
+	return { typeid(ITime) };
 }
 
 void Time::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	startTime_ = std::chrono::steady_clock::now();
 	previousTime_ = startTime_;
 
-	// 受け取る側がITime*に戻せるように、void*にする前にITime*へ変換する。
-	services.Register(kTimeServiceName, static_cast<ITime*>(this));
+	services.Register<ITime>(this);
 
 	// ゲームの更新より前の段階で、今のフレームの秒数を決める。
 	frameLoop.Register(kBeginFrame, [this]() {

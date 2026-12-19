@@ -12,7 +12,7 @@ namespace Ravioli {
 /// </summary>
 class Time : public IModule, public ITime {
 public:
-	std::vector<std::string> GetProvidedServices() override;
+	std::vector<std::type_index> GetProvidedServices() override;
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 
 	float GetDeltaTime() override;

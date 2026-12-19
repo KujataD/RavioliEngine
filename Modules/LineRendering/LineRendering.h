@@ -65,8 +65,8 @@ public:
 	LineRendering();
 	~LineRendering() override;
 
-	std::vector<std::string> GetProvidedServices() override;
-	std::vector<std::string> GetRequiredServices() override;
+	std::vector<std::type_index> GetProvidedServices() override;
+	std::vector<std::type_index> GetRequiredServices() override;
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 
 	void SubmitLine(const Vector3& start, const Vector3& end, const Vector4& color, bool depthTest) override;

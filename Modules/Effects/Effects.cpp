@@ -21,25 +21,25 @@ Effects::Effects() : pass_(std::make_unique<EffectPass>()) {}
 // unique_ptrがEffectPassを消すには中身が見えている必要があるので、ここで定義する。
 Effects::~Effects() = default;
 
-std::vector<std::string> Effects::GetProvidedServices() {
-	return { kEffectsServiceName };
+std::vector<std::type_index> Effects::GetProvidedServices() {
+	return { typeid(IEffects) };
 }
 
-std::vector<std::string> Effects::GetRequiredServices() {
-	return { kRenderPassesServiceName, kGpuServiceName, kAssetLibraryServiceName, kTimeServiceName };
+std::vector<std::type_index> Effects::GetRequiredServices() {
+	return { typeid(IRenderPasses), typeid(IGpu), typeid(IAssetLibrary), typeid(ITime) };
 }
 
 void Effects::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	IRenderPasses* renderPasses = static_cast<IRenderPasses*>(services.Get(kRenderPassesServiceName));
+	IRenderPasses* renderPasses = services.Get<IRenderPasses>();
 	RAVIOLI_ASSERT(renderPasses != nullptr);
 
-	IGpu* gpu = static_cast<IGpu*>(services.Get(kGpuServiceName));
+	IGpu* gpu = services.Get<IGpu>();
 	RAVIOLI_ASSERT(gpu != nullptr);
 
-	IAssetLibrary* assets = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
+	IAssetLibrary* assets = services.Get<IAssetLibrary>();
 	RAVIOLI_ASSERT(assets != nullptr);
 
-	time_ = static_cast<ITime*>(services.Get(kTimeServiceName));
+	time_ = services.Get<ITime>();
 	RAVIOLI_ASSERT(time_ != nullptr);
 
 	assets_ = assets;
@@ -49,8 +49,7 @@ void Effects::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 	pass_->Initialize(gpu, renderPasses, assets->GetEngineResourcesDirectory(), &sprites_, &counts_);
 	renderPasses->AddPass(pass_.get(), RenderStage::Debug, 1);
 
-	// 受け取る側がIEffects*に戻せるように、void*にする前にIEffects*へ変換する。
-	services.Register(kEffectsServiceName, static_cast<IEffects*>(this));
+	services.Register<IEffects>(this);
 
 	// ゲームの更新で頼まれた爆発が、同じフレームから見えるように、更新の後で進める。
 	frameLoop.Register(kLateUpdate, [this]() { Advance(time_->GetDeltaTime()); });

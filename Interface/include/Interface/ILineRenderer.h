@@ -5,9 +5,6 @@
 
 namespace Ravioli {
 
-// ServiceRegistryに登録するときの名前。
-const char* const kLineRendererServiceName = "LineRenderer";
-
 /// <summary>
 /// 太い線の太さを何で測るか。
 /// </summary>
@@ -35,9 +32,6 @@ enum class LineBlend {
 /// </summary>
 class ILineRenderer {
 public:
-	// Component::GetServiceが型から引く名前。
-	static inline const char* const kServiceName = kLineRendererServiceName;
-
 	virtual ~ILineRenderer() = default;
 
 	/// <summary>

@@ -7,16 +7,16 @@
 
 namespace Ravioli {
 
-std::vector<std::string> Audio::GetProvidedServices() {
-	return { kAudioServiceName };
+std::vector<std::type_index> Audio::GetProvidedServices() {
+	return { typeid(IAudio) };
 }
 
-std::vector<std::string> Audio::GetRequiredServices() {
-	return { kAssetLibraryServiceName };
+std::vector<std::type_index> Audio::GetRequiredServices() {
+	return { typeid(IAssetLibrary) };
 }
 
 void Audio::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
-	assets_ = static_cast<IAssetLibrary*>(services.Get(kAssetLibraryServiceName));
+	assets_ = services.Get<IAssetLibrary>();
 
 	// XAudio2がCOMを使う。
 	hasInitializedCom_ = SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED));
@@ -26,8 +26,7 @@ void Audio::Startup(ServiceRegistry& services, FrameLoop& frameLoop) {
 		printf("音を出す装置を使えなかったので、音を鳴らさずに続けます。\n");
 	}
 
-	// 受け取る側がIAudio*に戻せるように、void*にする前にIAudio*へ変換する。
-	services.Register(kAudioServiceName, static_cast<IAudio*>(this));
+	services.Register<IAudio>(this);
 
 	// 鳴り終わった音がたまらないように、毎フレーム片付ける。
 	frameLoop.Register(kEndFrame, [this]() {

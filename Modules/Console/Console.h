@@ -24,7 +24,7 @@ struct ConsoleInputQueue {
 /// </summary>
 class Console : public IModule, public IConsoleCommands {
 public:
-	std::vector<std::string> GetProvidedServices() override;
+	std::vector<std::type_index> GetProvidedServices() override;
 	void Startup(ServiceRegistry& services, FrameLoop& frameLoop) override;
 	void Shutdown() override;
 

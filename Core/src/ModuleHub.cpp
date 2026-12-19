@@ -10,8 +10,8 @@ namespace Ravioli {
 /// <summary>
 /// 必要なサービスがすべてそろっていればtrueを返す。
 /// </summary>
-static bool HasAllRequiredServices(IModule* module, const std::set<std::string>& availableServices) {
-	for (const std::string& requiredService : module->GetRequiredServices()) {
+static bool HasAllRequiredServices(IModule* module, const std::set<std::type_index>& availableServices) {
+	for (const std::type_index& requiredService : module->GetRequiredServices()) {
 		if (availableServices.count(requiredService) == 0) {
 			return false;
 		}
@@ -20,13 +20,13 @@ static bool HasAllRequiredServices(IModule* module, const std::set<std::string>&
 }
 
 /// <summary>
-/// 起動できないモジュールが待っているサービスの名前をコンソールに出す。
+/// 起動できないモジュールが待っているサービスの型をコンソールに出す。
 /// </summary>
-static void PrintMissingServices(const std::vector<IModule*>& waitingModules, const std::set<std::string>& availableServices) {
+static void PrintMissingServices(const std::vector<IModule*>& waitingModules, const std::set<std::type_index>& availableServices) {
 	for (IModule* waitingModule : waitingModules) {
-		for (const std::string& requiredService : waitingModule->GetRequiredServices()) {
+		for (const std::type_index& requiredService : waitingModule->GetRequiredServices()) {
 			if (availableServices.count(requiredService) == 0) {
-				printf("サービスが足りないか循環しています: %s\n", requiredService.c_str());
+				printf("サービスが足りないか循環しています: %s\n", requiredService.name());
 			}
 		}
 	}
@@ -45,7 +45,7 @@ void ModuleHub::SetSetup(std::function<void(ServiceRegistry&)> setup) {
 void ModuleHub::SortModulesByDependency() {
 	std::vector<IModule*> sortedModules;
 	std::vector<IModule*> waitingModules = modules_;
-	std::set<std::string> availableServices;
+	std::set<std::type_index> availableServices;
 
 	while (!waitingModules.empty()) {
 		// 追加した順に見るので、依存がないもの同士の順番は毎回同じになる。
@@ -69,7 +69,7 @@ void ModuleHub::SortModulesByDependency() {
 		sortedModules.push_back(readyModule);
 		waitingModules.erase(waitingModules.begin() + readyIndex);
 
-		for (const std::string& providedService : readyModule->GetProvidedServices()) {
+		for (const std::type_index& providedService : readyModule->GetProvidedServices()) {
 			availableServices.insert(providedService);
 		}
 	}
